@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iuri Genovesi — Consultant in PLG, Gamification &amp; AI Adoption</title>
+<meta name="description" content="I help subscription businesses grow faster — through sharp product thinking, AI leverage, and growth systems that compound.">
+<meta name="author" content="Iuri Genovesi">
+<meta name="theme-color" content="#FAF8F4">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iuri Genovesi — Consultant in PLG, Gamification & AI Adoption">
+<meta property="og:description" content="I help subscription businesses grow faster — through sharp product thinking, AI leverage, and growth systems that compound.">
+<meta property="og:image" content="/iuri.jpeg">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@iurigenovesi">
+<meta name="twitter:title" content="Iuri Genovesi — Consultant in PLG, Gamification & AI Adoption">
+<meta name="twitter:description" content="I help subscription businesses grow faster — through sharp product thinking, AI leverage, and growth systems that compound.">
+<meta name="twitter:image" content="/iuri.jpeg">
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C96B3A'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EIG%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/iuri.jpeg">
+<link rel="canonical" href="https://iurigenovesi.com/">
+
+<style>
+  /* Reset */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; }
+  a { text-decoration: none; }
+  button { border: none; background: none; cursor: pointer; font: inherit; }
+
+  /* Tokens */
+  :root {
+    --dark: #2F2C28;
+    --light: #FAF8F4;
+    --accent: #C96B3A;
+    --accent-hover: #A8552D;
+    --ink: #1C1917;
+    --muted: #78716C;
+    --faint: #A8A29E;
+    --border: #E7E0D8;
+    --warm: #FDF0E8;
+    --serif: Georgia, 'Times New Roman', serif;
+  }
+
+  /* Layout */
+  .container { max-width: 1024px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  nav.scrolled { background: white; box-shadow: 0 1px 0 var(--border); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-weight: 600; font-size: 15px; letter-spacing: -0.02em;
+    color: white; transition: color 0.3s, opacity 0.2s;
+  }
+  nav.scrolled .nav-logo { color: var(--accent); }
+  .nav-logo:hover { opacity: 0.6; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    transition: color 0.2s;
+  }
+  nav.scrolled .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: white; }
+  nav.scrolled .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    font-size: 14px; font-weight: 500; padding: 8px 16px;
+    border-radius: 10px; background: var(--accent); color: white !important;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent-hover) !important; color: white !important; }
+  .nav-hamburger { display: none; color: white; }
+  nav.scrolled .nav-hamburger { color: var(--ink); }
+  .nav-mobile {
+    display: none; flex-direction: column; gap: 16px;
+    padding: 20px 24px; background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .nav-mobile .nav-cta { text-align: center; }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; }
+  }
+
+  /* Section labels */
+  .label {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .label-line { width: 32px; height: 1px; background: var(--accent); flex-shrink: 0; }
+  .label-text {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding-top: 64px;
+    background: var(--dark); position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,107,58,0.094) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,107,58,0.094) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-bg-letter {
+    position: absolute; right: -4vw; top: 50%; transform: translateY(-50%);
+    font-size: 38vw; font-weight: 700; opacity: 0.04; line-height: 1;
+    font-family: var(--serif); color: var(--accent);
+    user-select: none; pointer-events: none;
+  }
+  .hero-content { position: relative; padding: 112px 0; }
+  .hero-content h1 {
+    font-family: var(--serif); font-weight: 700; color: white;
+    line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 32px;
+    font-size: clamp(3rem, 8vw, 6.5rem); max-width: 14ch;
+  }
+  .hero-content h1 span { color: var(--accent); }
+  .hero-sub1 {
+    font-size: clamp(15px, 1.5vw, 18px); line-height: 1.6;
+    color: rgba(255,255,255,0.6); max-width: 480px; margin-bottom: 12px; font-weight: 300;
+  }
+  .hero-sub2 {
+    font-size: clamp(14px, 1.2vw, 16px); line-height: 1.6;
+    color: rgba(255,255,255,0.35); max-width: 480px; margin-bottom: 24px;
+  }
+  .hero-rotate-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-bottom: 56px; min-height: 32px;
+  }
+  .hero-rotate-prefix, .hero-rotate-suffix { font-size: 14px; color: rgba(255,255,255,0.3); }
+  .hero-keyword {
+    font-size: 14px; font-weight: 600; color: white;
+    border-bottom: 1px solid var(--accent); padding-bottom: 2px;
+    transition: opacity 0.3s;
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 28px; font-size: 14px; font-weight: 600;
+    color: white; background: var(--accent); border-radius: 12px;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 28px; font-size: 14px; font-weight: 500;
+    color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.3); color: white; }
+  .hero-note { font-size: 12px; color: rgba(255,255,255,0.28); margin-bottom: 48px; }
+  .hero-footer {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-byline { flex: 1; }
+  .hero-byline span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.25); }
+  .hero-byline p { font-size: 14px; font-weight: 600; color: white; margin-top: 2px; }
+  .hero-socials { display: flex; align-items: center; gap: 20px; }
+  .hero-socials a { color: rgba(255,255,255,0.3); transition: color 0.2s; }
+  .hero-socials a:hover { color: var(--accent); }
+  .hero-socials svg { width: 20px; height: 20px; }
+
+  /* EXPERTISE */
+  #expertise {
+    padding: 112px 0; background: white;
+    border-top: 1px solid var(--border);
+  }
+  #expertise h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--ink); letter-spacing: -0.02em;
+    line-height: 1.15; max-width: 300px; margin-bottom: 64px;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px; background: var(--border);
+  }
+  @media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
+  .service-card {
+    padding: 36px; background: white; transition: background 0.2s; cursor: default;
+  }
+  .service-card:hover { background: var(--light); }
+  .service-card:hover .service-title { color: var(--accent); }
+  .service-num {
+    font-size: 12px; font-family: monospace; color: var(--border);
+    margin-bottom: 20px; display: block;
+  }
+  .service-title {
+    font-size: 17px; font-weight: 600; color: var(--ink);
+    margin-bottom: 12px; transition: color 0.2s;
+  }
+  .service-body { font-size: 15px; line-height: 1.65; color: var(--muted); }
+
+  /* ABOUT */
+  #about {
+    padding: 112px 0; background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  .about-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,107,58,0.071) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,107,58,0.071) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .about-inner { position: relative; }
+  .about-cols {
+    display: grid; grid-template-columns: 2fr 3fr; gap: 56px; align-items: start;
+  }
+  @media (max-width: 768px) { .about-cols { grid-template-columns: 1fr; gap: 40px; } }
+  .about-photo {
+    width: 120px; height: 120px; border-radius: 50%;
+    object-fit: cover; object-position: center top;
+    border: 2px solid rgba(255,255,255,0.1);
+    margin-bottom: 24px;
+  }
+  .about-left .label { margin-bottom: 24px; }
+  .about-left h2 {
+    font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700; color: white; letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .about-right p {
+    font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .about-tag {
+    font-size: 12px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid #3D3830; color: var(--faint);
+  }
+
+  /* WHATS NEW */
+  #whats-new {
+    padding: 112px 0; background: var(--light);
+    border-top: 1px solid var(--border);
+  }
+  .whats-new-header {
+    display: flex; flex-wrap: wrap; align-items: flex-end;
+    justify-content: space-between; gap: 24px; margin-bottom: 40px;
+  }
+  #whats-new h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.15;
+  }
+  .substack-cta {
+    display: flex; align-items: flex-start; gap: 24px;
+    background: white; border: 1px solid var(--border); border-radius: 20px;
+    padding: 32px; text-decoration: none; color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .substack-cta:hover { border-color: #FF6719; box-shadow: 0 8px 28px rgba(255,103,25,0.10); transform: translateY(-2px); }
+  .substack-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .substack-cta-icon {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px;
+    background: #FF6719; color: white;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .substack-cta-icon svg { width: 22px; height: 22px; }
+  .substack-cta-body { display: flex; flex-direction: column; gap: 8px; }
+  .substack-cta-eyebrow {
+    font-size: 11px; font-weight: 600; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .substack-cta-title {
+    font-family: var(--serif); font-size: 1.25rem; font-weight: 700;
+    color: var(--ink); line-height: 1.35; letter-spacing: -0.01em;
+  }
+  .substack-cta-action {
+    font-size: 14px; font-weight: 600; color: var(--accent);
+    margin-top: 4px;
+  }
+  @media (max-width: 600px) {
+    .substack-cta { flex-direction: column; padding: 24px; gap: 16px; }
+  }
+  .whats-new-footer {
+    margin-top: 48px; padding-top: 40px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 24px;
+  }
+  .whats-new-footer span { font-size: 14px; color: var(--muted); }
+  .social-follow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.2s;
+  }
+  .social-follow svg { width: 16px; height: 16px; }
+  .social-follow.li:hover { color: #0A66C2; }
+  .social-follow.sub:hover { color: #FF6719; }
+  .social-follow.x:hover { color: var(--ink); }
+
+  /* CTA BANNER */
+  #cta {
+    padding: 80px 0; background: var(--accent);
+  }
+  .cta-inner {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 32px;
+  }
+  #cta h2 {
+    font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700; color: white; letter-spacing: -0.02em; line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  #cta p { font-size: 16px; color: rgba(255,255,255,0.65); }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 28px; font-size: 14px; font-weight: 600;
+    color: var(--accent); background: white; border-radius: 12px;
+    white-space: nowrap; transition: opacity 0.2s;
+  }
+  .btn-white:hover { opacity: 0.9; }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 0; background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 24px;
+  }
+  .footer-socials { display: flex; align-items: center; gap: 20px; }
+  .footer-socials a { color: rgba(255,255,255,0.3); transition: color 0.2s; }
+  .footer-socials a:hover { color: var(--accent); }
+  .footer-socials svg { width: 20px; height: 20px; }
+  footer .copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 20px; width: 100%;
+    max-width: 520px; max-height: 90vh; overflow-y: auto;
+    padding: 40px; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; color: var(--muted); transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--light); }
+  .modal-close svg { width: 20px; height: 20px; }
+  .modal h2 {
+    font-family: var(--serif); font-size: 1.75rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 8px; letter-spacing: -0.02em;
+  }
+  .modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
+  .form-field { margin-bottom: 20px; }
+  .form-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; margin-bottom: 6px; }
+  .form-note { font-size: 12px; color: var(--faint); margin-bottom: 8px; }
+  .form-field input, .form-field textarea {
+    width: 100%; padding: 12px 16px; border: 2px solid var(--border);
+    border-radius: 12px; font-size: 14px; font-family: inherit;
+    color: var(--ink); outline: none; transition: border-color 0.2s;
+    background: white;
+  }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
+  .form-field textarea { resize: vertical; min-height: 80px; }
+  .btn-submit {
+    width: 100%; padding: 14px; font-size: 15px; font-weight: 600;
+    color: white; background: var(--accent); border-radius: 12px;
+    transition: background 0.2s; margin-top: 8px;
+  }
+  .btn-submit:hover { background: var(--accent-hover); }
+  .form-success { text-align: center; padding: 40px 0; }
+  .form-success h3 { font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .form-success p { font-size: 14px; color: var(--muted); }
+
+  /* Arrow icon */
+  .arrow-icon { width: 16px; height: 16px; }
+
+  /* Wizard */
+  .wizard-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .wizard-progress-text { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; flex-shrink: 0; }
+  .wizard-progress-bar { flex: 1; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .wizard-progress-fill { height: 100%; background: var(--accent); width: 20%; transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  .wizard-step { display: none; }
+  .wizard-step.active { display: block; animation: stepIn 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes stepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .wizard-q { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.01em; line-height: 1.25; }
+  .wizard-hint { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+  .option-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+  .option-card { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; padding: 14px 16px; border: 2px solid var(--border); border-radius: 12px; font-size: 14px; color: var(--ink); background: white; transition: border-color 0.15s, background 0.15s; cursor: pointer; }
+  .option-card:hover { border-color: var(--accent); background: var(--warm); }
+  .option-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .option-card.selected { border-color: var(--accent); background: var(--warm); font-weight: 600; }
+  .option-card .check { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; transition: border-color 0.15s, background 0.15s; margin-left: 12px; }
+  .option-card.selected .check { border-color: var(--accent); background: var(--accent); }
+  .option-card.selected .check::after { content: ''; width: 6px; height: 6px; background: white; border-radius: 50%; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip { padding: 8px 14px; border: 2px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--ink); background: white; transition: border-color 0.15s, background 0.15s, color 0.15s; cursor: pointer; }
+  .chip:hover:not(:disabled) { border-color: var(--accent); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip.selected { border-color: var(--accent); background: var(--warm); color: var(--accent); font-weight: 600; }
+  .chip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .chip-counter { font-size: 12px; color: var(--faint); margin-bottom: 8px; }
+  .wizard-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+  .btn-back { font-size: 14px; color: var(--muted); padding: 8px 0; display: inline-flex; align-items: center; gap: 4px; transition: color 0.15s, opacity 0.15s; cursor: pointer; }
+  .btn-back:hover { color: var(--ink); }
+  .btn-back:disabled { opacity: 0; pointer-events: none; }
+  .btn-back svg { width: 16px; height: 16px; }
+  .btn-continue { flex: 1; max-width: 200px; padding: 14px; font-size: 15px; font-weight: 600; color: white; background: var(--accent); border-radius: 12px; transition: background 0.2s, opacity 0.2s; cursor: pointer; position: relative; }
+  .btn-continue:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-continue:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-continue.loading { color: transparent; pointer-events: none; }
+  .btn-continue.loading::after { content: ''; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .field-error { font-size: 12px; color: #B91C1C; margin-top: 6px; }
+  .form-field input.error, .form-field textarea.error { border-color: #B91C1C; }
+  .form-error-banner { background: #FEF2F2; color: #991B1B; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; border: 1px solid #FECACA; }
+  .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">Iuri Genovesi</a>
+    <div class="nav-links">
+      <a href="#expertise">What I Do</a>
+      <a href="#about">About</a>
+      <a href="#whats-new">What's New</a>
+      <a href="#" class="nav-cta" id="nav-cta-btn">Get in touch</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger-btn" aria-label="Menu">
+      <svg id="hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="#expertise" class="nav-mobile-link">What I Do</a>
+    <a href="#about" class="nav-mobile-link">About</a>
+    <a href="#whats-new" class="nav-mobile-link">What's New</a>
+    <a href="#" class="nav-cta nav-mobile-cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg-letter">G</div>
+  <div class="container hero-content">
+    <div class="label" style="margin-bottom: 48px;">
+      <div class="label-line"></div>
+      <span class="label-text" style="letter-spacing: 0.18em;">Product · Growth · AI</span>
+    </div>
+    <h1>What if your<br>product grew<br><span>itself?</span></h1>
+    <p class="hero-sub1">Growth isn't a department you fund; it's a structural requirement you build.</p>
+    <p class="hero-sub2">I help subscription companies design for high-margin and organic scaling.</p>
+    <div class="hero-rotate-row">
+      <span class="hero-rotate-prefix">Currently working on</span>
+      <span class="hero-keyword" id="rotating-keyword">product-led growth</span>
+      <span class="hero-rotate-suffix">for subscription companies.</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary" id="hero-cta-btn">
+        Let's work together
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        Read my writing
+      </a>
+    </div>
+    <p class="hero-note">→ Free personalised growth audit included. No pitch, no commitment.</p>
+    <div class="hero-footer">
+      <div class="hero-byline">
+        <span>Written &amp; built by</span>
+        <p>Iuri Genovesi</p>
+      </div>
+      <div class="hero-socials">
+        <a href="https://www.linkedin.com/in/iurigenovesi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+        </a>
+        <a href="https://x.com/iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://github.com/iurigoesdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <div class="label">
+      <div class="label-line"></div>
+      <span class="label-text">What I Do</span>
+    </div>
+    <h2>Four areas where I move the needle.</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">// 01</span>
+        <div class="service-title">Product-Led Growth</div>
+        <p class="service-body">Your product should do the selling for you. I build the loops that move users from "just looking" to "paying customer" without a sales call or a manual.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">// 02</span>
+        <div class="service-title">Subscription Strategy</div>
+        <p class="service-body">A subscription is a promise, not just a recurring charge, yet this is how most companies nowadays treat it — and customers are starting to feel the pain. I re-engineer pricing and churn logic to ensure your revenue is actually predictable, not just "recurring."</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">// 03</span>
+        <div class="service-title">AI Adoption</div>
+        <p class="service-body">Stop chasing hype and start shipping utility. I help you skip the "Use more AI for the sake of it" phase and integrate AI where it actually reduces your user's time-to-value and your team's efficiency without burning bridges between humans and computers.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">// 04</span>
+        <div class="service-title">Gamification &amp; Engagement</div>
+        <p class="service-body">Points and badges are cheap; progress is what keeps people. I design habit loops that reward users for getting better at your product, making it a tool they can't easily quit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid-bg"></div>
+  <div class="container about-inner">
+    <div class="about-cols">
+      <div class="about-left">
+        <img src="/iuri.jpeg" alt="Iuri Genovesi" class="about-photo" width="300" height="300" loading="lazy" decoding="async">
+        <div class="label">
+          <div class="label-line"></div>
+          <span class="label-text">About</span>
+        </div>
+        <h2>Operator-turned-consultant.</h2>
+      </div>
+      <div class="about-right">
+        <p>I've spent years inside product and growth teams — building subscription businesses, running growth experiments, and integrating AI into real workflows. Not as a researcher. As someone who had to make it work.</p>
+        <p>Now I work with organisations that want to move faster and smarter: building product systems that grow themselves, embedding AI where it actually matters, and making subscription economics work in their favour.</p>
+        <p>I care about clarity over complexity. If a simpler system gets you there, we build the simpler system.</p>
+        <div class="about-tags">
+          <span class="about-tag">Subscription SaaS</span>
+          <span class="about-tag">PLG</span>
+          <span class="about-tag">AI Adoption</span>
+          <span class="about-tag">Gamification</span>
+          <span class="about-tag">Growth Strategy</span>
+          <span class="about-tag">Onboarding Design</span>
+          <span class="about-tag">B2B</span>
+          <span class="about-tag">Retention</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEW -->
+<section id="whats-new">
+  <div class="container">
+    <div class="label">
+      <div class="label-line"></div>
+      <span class="label-text">What's New</span>
+    </div>
+    <div class="whats-new-header">
+      <h2>I write the lessons<br>as I learn them.</h2>
+    </div>
+    <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="substack-cta">
+      <div class="substack-cta-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+      </div>
+      <div class="substack-cta-body">
+        <span class="substack-cta-eyebrow">Notes &amp; essays on Substack</span>
+        <h3 class="substack-cta-title">Field notes from the work — short reads on growth, AI, retention, and what actually moves the needle.</h3>
+        <span class="substack-cta-action">Read on Substack <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <div class="whats-new-footer">
+      <span>Or follow elsewhere:</span>
+      <a href="https://www.linkedin.com/in/iurigenovesi/" target="_blank" rel="noopener noreferrer" class="social-follow li">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://x.com/iurigenovesi" target="_blank" rel="noopener noreferrer" class="social-follow x">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to see what's blocking you?</h2>
+      <p>Answer 5 quick questions and get a personalised growth audit — free.</p>
+    </div>
+    <a href="#" class="btn-white" id="cta-btn">
+      Get my free audit
+      <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-socials">
+      <a href="https://www.linkedin.com/in/iurigenovesi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+      </a>
+      <a href="https://x.com/iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="X">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://github.com/iurigoesdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+    </div>
+    <span class="copy">&copy; <span id="year"></span> Iuri Genovesi</span>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modal-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18 18 6M6 6l12 12" stroke-linecap="round"/></svg>
+    </button>
+    <div id="modal-form-view">
+      <h2>Free growth audit.</h2>
+      <p class="modal-sub">Five quick questions. I'll review your answers and come back within 48h with something genuinely useful.</p>
+
+      <div class="wizard-progress" aria-hidden="true">
+        <span class="wizard-progress-text"><span id="wizard-step-num">1</span> of 5</span>
+        <div class="wizard-progress-bar"><div class="wizard-progress-fill" id="wizard-progress-fill"></div></div>
+      </div>
+
+      <form id="contact-form" novalidate autocomplete="on">
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <!-- Step 0: Stage -->
+        <div class="wizard-step active" data-step="0">
+          <h3 class="wizard-q">What stage are you at?</h3>
+          <p class="wizard-hint">Pick the one closest to where you are today.</p>
+          <div class="option-list" role="radiogroup" aria-label="Stage" data-field="stage">
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="prelaunch"><span>Pre-launch / building</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="0_10k"><span>$0–10k MRR</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="10k_100k"><span>$10k–100k MRR</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="100k_1m"><span>$100k–1M MRR</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="1m_plus"><span>$1M+ MRR</span><span class="check"></span></button>
+          </div>
+          <p class="field-error" data-error="stage" hidden>Pick one to continue.</p>
+        </div>
+
+        <!-- Step 1: Bottleneck -->
+        <div class="wizard-step" data-step="1">
+          <h3 class="wizard-q">Where's your biggest bottleneck right now?</h3>
+          <p class="wizard-hint">Be honest — the obvious one is usually the right one.</p>
+          <div class="option-list" role="radiogroup" aria-label="Bottleneck" data-field="bottleneck">
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="activation"><span>Activation — signups don't reach the aha</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="retention"><span>Retention — users churn in the first 30 days</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="expansion"><span>Expansion — ARPU is flat, no upsell motion</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="acquisition"><span>Acquisition — top of funnel feels stuck</span><span class="check"></span></button>
+            <button type="button" class="option-card" role="radio" aria-checked="false" data-value="ai"><span>AI — we know it matters but don't know where it fits</span><span class="check"></span></button>
+          </div>
+          <p class="field-error" data-error="bottleneck" hidden>Pick one to continue.</p>
+        </div>
+
+        <!-- Step 2: Outcome -->
+        <div class="wizard-step" data-step="2">
+          <h3 class="wizard-q">What would winning look like in 6 months?</h3>
+          <p class="wizard-hint">A sentence or two is plenty. The clearer the goal, the sharper the audit.</p>
+          <div class="form-field">
+            <label class="form-label" for="f-outcome">Your 6-month win <span style="color:var(--faint);font-weight:400;">(optional)</span></label>
+            <textarea id="f-outcome" name="outcome" placeholder="e.g. Cut 30-day churn from 12% to 6%, or hit $50k MRR with the new pricing."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 3: Focus areas -->
+        <div class="wizard-step" data-step="3">
+          <h3 class="wizard-q">Which areas should we look at first?</h3>
+          <p class="wizard-hint">Pick up to 3. These shape what I dig into before we talk.</p>
+          <div class="chip-list" role="group" aria-label="Focus areas" data-field="focusAreas">
+            <button type="button" class="chip" aria-pressed="false" data-value="onboarding">Onboarding flow</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="pricing">Pricing &amp; packaging</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="retention">Retention loops</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="ai">AI workflows</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="gamification">Gamification</button>
+            <button type="button" class="chip" aria-pressed="false" data-value="acquisition">Acquisition channels</button>
+          </div>
+          <p class="chip-counter"><span id="chip-count">0</span> of 3 selected</p>
+        </div>
+
+        <!-- Step 4: Contact -->
+        <div class="wizard-step" data-step="4">
+          <h3 class="wizard-q">Where should I send the audit?</h3>
+          <p class="wizard-hint">No newsletter, no spam. One reply, from me.</p>
+          <p class="form-error-banner" id="form-error-banner" hidden></p>
+          <div class="form-field">
+            <label class="form-label" for="f-name">Name</label>
+            <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" required>
+            <p class="field-error" data-error="name" hidden>Required.</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-email">Email address</label>
+            <input type="email" id="f-email" name="email" placeholder="you@company.com" autocomplete="email" inputmode="email" required>
+            <p class="field-error" data-error="email" hidden>Valid email required.</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-company">Company / Product</label>
+            <p class="form-note">A name, URL, or one-line description is enough.</p>
+            <input type="text" id="f-company" name="company" placeholder="e.g. Acme, acme.com, or 'B2B SaaS for HR teams'" autocomplete="organization" required>
+            <p class="field-error" data-error="company" hidden>Required.</p>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="f-message">Anything else I should know? <span style="color:var(--faint);font-weight:400;">(optional)</span></label>
+            <textarea id="f-message" name="message" placeholder="Constraints, context, or what you've already tried..."></textarea>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn-back" id="wizard-back" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+          <button type="submit" class="btn-continue" id="wizard-continue">Continue</button>
+        </div>
+      </form>
+    </div>
+    <div id="modal-success-view" class="form-success" style="display:none;">
+      <h3>You're in.</h3>
+      <p>I'll review your answers and get back to you within 48 hours with something genuinely useful.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEYWORDS = ['product-led growth','AI adoption','subscription retention','gamification loops','onboarding design','growth systems'];
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Nav scroll behaviour
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive: true});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger-btn');
+const mobileMenu = document.getElementById('nav-mobile');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.nav-mobile-link, .nav-mobile-cta').forEach(el => {
+  el.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+// Keyword rotation
+let kwIdx = 0, kwVisible = true;
+const kwEl = document.getElementById('rotating-keyword');
+setInterval(() => {
+  kwEl.style.opacity = '0';
+  setTimeout(() => {
+    kwIdx = (kwIdx + 1) % KEYWORDS.length;
+    kwEl.textContent = KEYWORDS[kwIdx];
+    kwEl.style.opacity = '1';
+  }, 300);
+}, 2400);
+
+// Wizard state
+const TOTAL_STEPS = 5;
+const MAX_FOCUS = 3;
+const wizard = {
+  step: 0,
+  data: { stage: '', bottleneck: '', outcome: '', focusAreas: [], name: '', email: '', company: '', message: '' },
+};
+
+const overlay = document.getElementById('modal-overlay');
+const formEl = document.getElementById('contact-form');
+const formView = document.getElementById('modal-form-view');
+const successView = document.getElementById('modal-success-view');
+const stepNumEl = document.getElementById('wizard-step-num');
+const progressFill = document.getElementById('wizard-progress-fill');
+const backBtn = document.getElementById('wizard-back');
+const continueBtn = document.getElementById('wizard-continue');
+const errorBanner = document.getElementById('form-error-banner');
+const chipCountEl = document.getElementById('chip-count');
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function renderStep() {
+  document.querySelectorAll('.wizard-step').forEach(el => {
+    el.classList.toggle('active', Number(el.dataset.step) === wizard.step);
+  });
+  stepNumEl.textContent = String(wizard.step + 1);
+  progressFill.style.width = `${((wizard.step + 1) / TOTAL_STEPS) * 100}%`;
+  backBtn.disabled = wizard.step === 0;
+  continueBtn.textContent = wizard.step === TOTAL_STEPS - 1 ? 'Send' : 'Continue';
+  continueBtn.classList.remove('loading');
+  continueBtn.disabled = false;
+  errorBanner.hidden = true;
+  const activeStep = document.querySelector('.wizard-step.active');
+  if (activeStep) {
+    const focusable = activeStep.querySelector('input, textarea, [role="radio"][aria-checked="true"], [role="radio"]');
+    if (focusable && wizard.step >= 2) setTimeout(() => focusable.focus(), 50);
+  }
+}
+
+function resetWizard() {
+  wizard.step = 0;
+  wizard.data = { stage: '', bottleneck: '', outcome: '', focusAreas: [], name: '', email: '', company: '', message: '' };
+  formEl.reset();
+  document.querySelectorAll('.option-card').forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-checked', 'false'); });
+  document.querySelectorAll('.chip').forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed', 'false'); el.disabled = false; });
+  document.querySelectorAll('.field-error').forEach(el => { el.hidden = true; });
+  document.querySelectorAll('.form-field input, .form-field textarea').forEach(el => el.classList.remove('error'));
+  chipCountEl.textContent = '0';
+  formView.style.display = 'block';
+  successView.style.display = 'none';
+  renderStep();
+}
+
+const openModal = () => { resetWizard(); overlay.classList.add('open'); };
+const closeModal = () => overlay.classList.remove('open');
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+['nav-cta-btn','hero-cta-btn','cta-btn'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', e => { e.preventDefault(); openModal(); });
+});
+document.querySelectorAll('.nav-mobile-cta').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); openModal(); });
+});
+
+// Single-select option cards (radios)
+document.querySelectorAll('[data-field="stage"] .option-card, [data-field="bottleneck"] .option-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const group = card.closest('[data-field]');
+    const field = group.dataset.field;
+    group.querySelectorAll('.option-card').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); });
+    card.classList.add('selected');
+    card.setAttribute('aria-checked', 'true');
+    wizard.data[field] = card.dataset.value;
+    const err = document.querySelector(`[data-error="${field}"]`);
+    if (err) err.hidden = true;
+  });
+});
+
+// Multi-select chips (focus areas, max 3)
+document.querySelectorAll('[data-field="focusAreas"] .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const value = chip.dataset.value;
+    const arr = wizard.data.focusAreas;
+    const idx = arr.indexOf(value);
+    const next = idx >= 0 ? arr.filter(v => v !== value) : (arr.length < MAX_FOCUS ? [...arr, value] : arr);
+    if (next === arr && idx < 0) return;
+    wizard.data.focusAreas = next;
+    const isSelected = next.includes(value);
+    chip.classList.toggle('selected', isSelected);
+    chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    chipCountEl.textContent = String(next.length);
+    document.querySelectorAll('[data-field="focusAreas"] .chip').forEach(c => {
+      const cVal = c.dataset.value;
+      const cSelected = next.includes(cVal);
+      c.disabled = !cSelected && next.length >= MAX_FOCUS;
+    });
+  });
+});
+
+// Outcome textarea (optional)
+document.getElementById('f-outcome').addEventListener('input', e => { wizard.data.outcome = e.target.value; });
+['name','email','company','message'].forEach(field => {
+  const el = document.getElementById(`f-${field}`);
+  el.addEventListener('input', e => {
+    wizard.data[field] = e.target.value;
+    el.classList.remove('error');
+    const err = document.querySelector(`[data-error="${field}"]`);
+    if (err) err.hidden = true;
+  });
+});
+
+function validateStep(step) {
+  if (step === 0) return wizard.data.stage ? null : { stage: 'Pick one to continue.' };
+  if (step === 1) return wizard.data.bottleneck ? null : { bottleneck: 'Pick one to continue.' };
+  if (step === 2 || step === 3) return null;
+  if (step === 4) {
+    const errors = {};
+    if (!wizard.data.name.trim()) errors.name = 'Required.';
+    if (!EMAIL_RE.test(wizard.data.email.trim())) errors.email = 'Valid email required.';
+    if (!wizard.data.company.trim()) errors.company = 'Required.';
+    return Object.keys(errors).length ? errors : null;
+  }
+  return null;
+}
+
+function showErrors(errors) {
+  Object.entries(errors).forEach(([field, msg]) => {
+    const err = document.querySelector(`[data-error="${field}"]`);
+    if (err) { err.textContent = msg; err.hidden = false; }
+    const input = document.getElementById(`f-${field}`);
+    if (input) input.classList.add('error');
+  });
+}
+
+backBtn.addEventListener('click', () => {
+  if (wizard.step > 0) { wizard.step -= 1; renderStep(); }
+});
+
+formEl.addEventListener('submit', async e => {
+  e.preventDefault();
+  const errors = validateStep(wizard.step);
+  if (errors) { showErrors(errors); return; }
+  if (wizard.step < TOTAL_STEPS - 1) {
+    wizard.step += 1;
+    renderStep();
+    return;
+  }
+  // Final submit
+  continueBtn.classList.add('loading');
+  continueBtn.disabled = true;
+  errorBanner.hidden = true;
+  try {
+    const payload = {
+      name: wizard.data.name.trim(),
+      email: wizard.data.email.trim(),
+      company: wizard.data.company.trim(),
+      outcome: wizard.data.outcome.trim(),
+      message: wizard.data.message.trim(),
+      stage: wizard.data.stage,
+      bottleneck: wizard.data.bottleneck,
+      focusAreas: wizard.data.focusAreas,
+      website: '', // honeypot
+    };
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      if (body.fields) showErrors(body.fields);
+      throw new Error(body.error || 'Failed to send');
+    }
+    formView.style.display = 'none';
+    successView.style.display = 'block';
+  } catch (err) {
+    continueBtn.classList.remove('loading');
+    continueBtn.disabled = false;
+    errorBanner.textContent = 'Something went wrong sending that. Please try again, or email iurigenovesi@gmail.com directly.';
+    errorBanner.hidden = false;
+  }
+});
+
+renderStep();
+</script>
+</body>
+</html>

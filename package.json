@@ -8,6 +8,7 @@
     "node": ">=20"
   },
   "dependencies": {
+    "posthog-node": "^5.29.6",
     "resend": "^4.0.0"
   }
 }

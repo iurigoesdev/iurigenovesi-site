@@ -976,6 +976,24 @@
     .modal-overlay { padding: 24px 16px; }
   }
 </style>
+
+<!-- PostHog: loaded async, init after config fetch from /api/posthog-config -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+(function(){
+  fetch('/api/posthog-config').then(r=>r.json()).then(cfg=>{
+    if(!cfg.apiKey) return;
+    posthog.init(cfg.apiKey, {
+      api_host: cfg.host || 'https://eu.i.posthog.com',
+      person_profiles: 'identified_only',
+      capture_pageview: true,
+      capture_pageleave: true,
+      autocapture: true,
+    });
+  }).catch(()=>{});
+})();
+</script>
 </head>
 <body>
 
@@ -1511,19 +1529,31 @@ function resetWizard() {
   renderStep();
 }
 
-const openModal = () => { resetWizard(); overlay.classList.add('open'); };
-const closeModal = () => overlay.classList.remove('open');
+const track = (event, props) => {
+  try { if (window.posthog && typeof window.posthog.capture === 'function') window.posthog.capture(event, props || {}); } catch (_) {}
+};
+
+const openModal = (source) => {
+  resetWizard();
+  overlay.classList.add('open');
+  track('audit_modal_opened', { source: source || 'unknown' });
+};
+const closeModal = () => {
+  const wasOpen = overlay.classList.contains('open');
+  overlay.classList.remove('open');
+  if (wasOpen) track('audit_modal_closed', { at_step: wizard.step });
+};
 
 document.getElementById('modal-close').addEventListener('click', closeModal);
 overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
 
-['nav-cta-btn','hero-cta-btn','cta-btn'].forEach(id => {
+[['nav-cta-btn','nav'],['hero-cta-btn','hero'],['cta-btn','footer_cta']].forEach(([id, source]) => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener('click', e => { e.preventDefault(); openModal(); });
+  if (el) el.addEventListener('click', e => { e.preventDefault(); openModal(source); });
 });
 document.querySelectorAll('.nav-mobile-cta').forEach(el => {
-  el.addEventListener('click', e => { e.preventDefault(); openModal(); });
+  el.addEventListener('click', e => { e.preventDefault(); openModal('nav_mobile'); });
 });
 
 // option cards (radios)
@@ -1604,14 +1634,29 @@ formEl.addEventListener('submit', async e => {
   const errors = validateStep(wizard.step);
   if (errors) { showErrors(errors); return; }
   if (wizard.step < TOTAL_STEPS - 1) {
+    const completedStep = wizard.step;
     wizard.step += 1;
     renderStep();
+    track('audit_step_completed', {
+      step: completedStep,
+      stage: wizard.data.stage,
+      bottleneck: wizard.data.bottleneck,
+      focus_count: wizard.data.focusAreas.length,
+    });
     return;
   }
   // Final submit
   continueBtn.classList.add('loading');
   continueBtn.disabled = true;
   errorBanner.hidden = true;
+  const submitProps = {
+    stage: wizard.data.stage,
+    bottleneck: wizard.data.bottleneck,
+    focus_count: wizard.data.focusAreas.length,
+    has_outcome: Boolean(wizard.data.outcome.trim()),
+    has_message: Boolean(wizard.data.message.trim()),
+  };
+  track('audit_submit_attempted', submitProps);
   try {
     const payload = {
       name: wizard.data.name.trim(),
@@ -1636,11 +1681,13 @@ formEl.addEventListener('submit', async e => {
     }
     formView.style.display = 'none';
     successView.style.display = 'block';
+    track('audit_submit_succeeded', submitProps);
   } catch (err) {
     continueBtn.classList.remove('loading');
     continueBtn.disabled = false;
     errorBanner.textContent = "Something broke on my end sending that. Try again, or just email me at iurigenovesi@gmail.com.";
     errorBanner.hidden = false;
+    track('audit_submit_failed', submitProps);
   }
 });
 

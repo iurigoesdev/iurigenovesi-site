@@ -198,10 +198,13 @@
   .nav-actions { display: flex; align-items: center; gap: 12px; }
   .nav-hamburger {
     display: none; padding: 8px; border-radius: 10px;
-    color: var(--ink); transition: background 0.15s ease;
+    color: var(--ink);
+    background: rgba(255,255,255,0.65);
+    border: 1px solid var(--line);
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
-  .nav-hamburger:hover { background: var(--line-soft); }
-  .nav-hamburger svg { width: 22px; height: 22px; }
+  .nav-hamburger:hover { background: var(--line-soft); border-color: var(--line); }
+  .nav-hamburger svg { width: 22px; height: 22px; stroke-width: 2.4; }
   .nav-mobile {
     display: none; flex-direction: column; gap: 6px;
     padding: 12px 32px 24px; background: rgba(246,243,238,0.96);
@@ -300,7 +303,7 @@
     -webkit-text-fill-color: transparent;
   }
   .lede {
-    font-size: 19px; color: var(--muted);
+    font-size: 17px; color: var(--muted);
     max-width: 640px; margin: 0 auto 36px;
     line-height: 1.5;
   }
@@ -309,8 +312,9 @@
     margin-bottom: 18px;
   }
   .hero-note {
-    font-size: 13px; color: var(--muted-2);
+    font-size: 13px; color: var(--muted);
     font-family: var(--font-display);
+    font-weight: 500;
   }
 
   /* ───────── expertise ───────── */
@@ -779,14 +783,118 @@
   footer .copy { font-size: 13px; color: var(--muted-2); font-family: var(--font-display); }
 
   /* ───────── responsive ───────── */
+  /* Desktop: hide mobile-only slides */
+  .pillar-cta-slide { display: none; }
+  .pillars-dots { display: none; }
+
   @media (max-width: 880px) {
     #hero { padding: 64px 20px 80px; }
     #expertise, #about, #whats-new { padding: 64px 20px 80px; }
     #cta { padding: 48px 20px; }
-    .pillars-grid { grid-template-columns: 1fr; }
-    .about-cols { grid-template-columns: 1fr; gap: 32px; }
+
+    /* Expertise carousel */
+    .pillars-grid {
+      display: flex;
+      grid-template-columns: none;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 20px 20px;
+      margin: 0 -20px;
+      scrollbar-width: none;
+    }
+    .pillars-grid::-webkit-scrollbar { display: none; }
+    .pillar-card, .pillar-cta-slide {
+      flex: 0 0 85%;
+      scroll-snap-align: center;
+      min-height: 420px;
+    }
+    .pillar-cta-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(107,127,255,0.08), rgba(255,253,248,0.65));
+      border: 1px solid rgba(230,224,212,0.9);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      text-align: center;
+    }
+    .pillar-cta-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .pillar-cta-inner h3 { font-size: 28px; margin: 0; }
+    .pillar-cta-inner p { color: var(--muted); margin: 0; font-size: 15px; }
+    .pillar-cta-inner .pill { margin-top: 8px; }
+
+    .pillars-dots {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 16px;
+    }
+    .pillars-dots .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--line); transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pillars-dots .dot.active {
+      background: var(--accent); transform: scale(1.3);
+    }
+
+    /* About carousel */
+    .about-cols {
+      display: flex;
+      grid-template-columns: none;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 20px 20px;
+      margin: 0 -20px;
+      scrollbar-width: none;
+      position: relative;
+    }
+    .about-cols::-webkit-scrollbar { display: none; }
+    .about-left, .about-right {
+      flex: 0 0 88%;
+      scroll-snap-align: center;
+      position: relative;
+    }
+    .about-left::after {
+      content: '';
+      position: absolute;
+      top: 50%; right: -10px;
+      width: 32px; height: 32px;
+      transform: translateY(-50%);
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .about-arrow-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .about-arrow-hint svg { width: 16px; height: 16px; }
+    .about-dots {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 16px;
+    }
+    .about-dots .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--line); transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .about-dots .dot.active { background: var(--accent); transform: scale(1.3); }
+
     .cta-inner { padding: 36px 28px; }
-    .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+    footer { padding: 40px 24px 56px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+  @media (min-width: 881px) {
+    .about-arrow-hint { display: none; }
+    .about-dots { display: none; }
   }
 
   /* ───────── particles ───────── */
@@ -1040,9 +1148,8 @@
     </div>
     <h1>Experience <em>liftoff</em> with<br>the product you already have</h1>
     <p class="lede">
-      I work with subscription teams on the messy, unglamorous parts of growth —
-      the onboarding that leaks, the pricing that doesn't click, the AI pilots that stall.
-      Ten years inside product teams, now doing it for whoever needs a second set of eyes.
+      Subscription growth help for onboarding that leaks, pricing that doesn't click,
+      and AI pilots that stall. Ten years inside product teams, now a second set of eyes for yours.
     </p>
     <div class="hero-cta">
       <a href="#" class="pill pill-primary" id="hero-cta-btn">
@@ -1051,7 +1158,7 @@
       </a>
       <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="pill pill-ghost">Read on Substack</a>
     </div>
-    <p class="hero-note">Takes about five minutes. I reply within a couple of days.</p>
+    <p class="hero-note">5 minutes to fill out. Reply within 2 days.</p>
   </div>
 </section>
 
@@ -1068,7 +1175,7 @@
         <div class="pillar-meta">
           <div class="eyebrow accent">PLG</div>
           <h3>Product-led growth</h3>
-          <p>Most subscription products leak somewhere between signup and the moment a user actually gets value. I help you find where, and fix it — usually without needing a sales team.</p>
+          <p>Most subscription products leak between signup and first value. I find where, and fix it — no sales team required.</p>
         </div>
         <div class="mock">
           <div class="mock-bar">
@@ -1090,7 +1197,7 @@
         <div class="pillar-meta">
           <div class="eyebrow accent">Subscription</div>
           <h3>Subscription strategy</h3>
-          <p>Pricing, packaging, trial logic, the reason people cancel in month two. I've built and broken enough of these to have opinions about what works for your stage.</p>
+          <p>Pricing, packaging, trials, month-two cancels. I've built and broken enough of these to have opinions.</p>
         </div>
         <div class="mock">
           <div class="mock-bar">
@@ -1111,7 +1218,7 @@
         <div class="pillar-meta">
           <div class="eyebrow accent">AI</div>
           <h3>Where AI actually fits</h3>
-          <p>Most teams I meet are either overbuilding AI features or quietly ignoring it. I help you figure out which parts of the product or workflow genuinely benefit, and where it's just noise.</p>
+          <p>Teams either overbuild AI or quietly ignore it. I help you spot which parts of the product genuinely benefit.</p>
         </div>
         <div class="mock">
           <div class="mock-bar">
@@ -1143,7 +1250,7 @@
         <div class="pillar-meta">
           <div class="eyebrow accent">Retention</div>
           <h3>Habits and retention</h3>
-          <p>Streaks and badges on their own don't save anyone. But there's usually a small set of behaviours that, if you can get users doing them early, they stick around. I help you find those.</p>
+          <p>Streaks and badges don't save anyone. There's usually a small set of early behaviours that do — I help you find them.</p>
         </div>
         <div class="mock">
           <div class="mock-bar">
@@ -1204,7 +1311,21 @@
         </div>
       </article>
 
+      <!-- Mobile-only CTA slide -->
+      <article class="pillar-cta-slide" aria-hidden="true">
+        <div class="pillar-cta-inner">
+          <div class="eyebrow accent">Ready?</div>
+          <h3>Get a free audit</h3>
+          <p>5 minutes to fill out. I reply within 2 days.</p>
+          <a href="#" class="pill pill-primary" id="pillar-cta-btn">
+            Book a free audit
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
     </div>
+    <div class="pillars-dots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -1216,29 +1337,30 @@
         <img src="iuri.jpeg" alt="Iuri Genovesi" class="about-photo" width="96" height="96" loading="lazy" decoding="async">
         <div class="eyebrow">About</div>
         <h2>Hi, I'm Iuri.</h2>
-        <p class="about-bio">I've spent the last decade working inside product and growth teams at subscription companies. Some of it was great, some of it was a mess. Either way I learned a lot about what actually moves the numbers versus what just feels like progress.</p>
-        <p class="about-bio">These days I work with a small number of teams at a time, usually on a specific problem they can't crack internally — onboarding that won't convert, pricing that feels wrong, an AI initiative nobody wants to own. Sometimes it's a few weeks of work, sometimes it's a longer thing.</p>
-        <p class="about-bio">I'm based in Amsterdam but I work with teams across the globe. Happy to jump on a call and see if I'm useful to you.</p>
+        <p class="about-bio">A decade inside product and growth teams at subscription companies — enough to tell what actually moves numbers from what just feels like progress.</p>
+        <p class="about-bio">Now I work with a few teams at a time on the one problem they can't crack internally. Based in Amsterdam, working globally.</p>
+        <div class="about-arrow-hint" aria-hidden="true">
+          <span>What I tend to work on</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
       </div>
       <div class="about-right">
         <div class="focus-card">
           <div class="focus-card-head">
             <div class="about-focus-label">What I tend to work on</div>
-            <div class="focus-count">8 areas</div>
+            <div class="focus-count">5 areas</div>
           </div>
           <ol class="focus-list" id="about-focus">
-            <li><span class="idx">01</span><span>Subscription &amp; Monetization</span></li>
-            <li><span class="idx">02</span><span>Product-led growth</span></li>
-            <li><span class="idx">03</span><span>Onboarding &amp; activation</span></li>
-            <li><span class="idx">04</span><span>Retention &amp; churn</span></li>
-            <li><span class="idx">05</span><span>Pricing &amp; packaging</span></li>
-            <li><span class="idx">06</span><span>AI where it's useful</span></li>
-            <li><span class="idx">07</span><span>Habit &amp; gamification design</span></li>
-            <li><span class="idx">08</span><span>B2C &amp; B2B Growth strategy</span></li>
+            <li><span class="idx">01</span><span>Product-led growth &amp; activation</span></li>
+            <li><span class="idx">02</span><span>Subscription, pricing &amp; packaging</span></li>
+            <li><span class="idx">03</span><span>Retention through habit design</span></li>
+            <li><span class="idx">04</span><span>AI where it's useful</span></li>
+            <li><span class="idx">05</span><span>B2C &amp; B2B growth strategy</span></li>
           </ol>
         </div>
       </div>
     </div>
+    <div class="about-dots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -1548,12 +1670,55 @@ document.getElementById('modal-close').addEventListener('click', closeModal);
 overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
 
-[['nav-cta-btn','nav'],['hero-cta-btn','hero'],['cta-btn','footer_cta']].forEach(([id, source]) => {
+[['nav-cta-btn','nav'],['hero-cta-btn','hero'],['cta-btn','footer_cta'],['pillar-cta-btn','carousel_cta']].forEach(([id, source]) => {
   const el = document.getElementById(id);
   if (el) el.addEventListener('click', e => { e.preventDefault(); openModal(source); });
 });
 document.querySelectorAll('.nav-mobile-cta').forEach(el => {
   el.addEventListener('click', e => { e.preventDefault(); openModal('nav_mobile'); });
+});
+
+// Mobile carousel dots
+const initCarouselDots = (trackSelector, itemSelector, dotsSelector) => {
+  const track = document.querySelector(trackSelector);
+  const dotsEl = document.querySelector(dotsSelector);
+  if (!track || !dotsEl) return;
+  const items = track.querySelectorAll(itemSelector);
+  if (!items.length) return;
+  dotsEl.innerHTML = '';
+  items.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsEl.appendChild(d);
+  });
+  const dots = dotsEl.querySelectorAll('.dot');
+  const update = () => {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    items.forEach((it, i) => {
+      const mid = it.offsetLeft + it.offsetWidth / 2;
+      const dist = Math.abs(mid - center);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === best));
+  };
+  let raf;
+  track.addEventListener('scroll', () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(update);
+  }, { passive: true });
+};
+
+const isMobileCarousel = () => window.matchMedia('(max-width: 880px)').matches;
+const initCarousels = () => {
+  if (!isMobileCarousel()) return;
+  initCarouselDots('#expertise .pillars-grid', '.pillar-card, .pillar-cta-slide', '.pillars-dots');
+  initCarouselDots('#about .about-cols', '.about-left, .about-right', '.about-dots');
+};
+initCarousels();
+window.addEventListener('resize', () => {
+  // Re-init on rotate / breakpoint crossing
+  initCarousels();
 });
 
 // option cards (radios)

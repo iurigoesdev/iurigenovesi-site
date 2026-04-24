@@ -219,7 +219,7 @@
   .nav-mobile a:hover { background: var(--line-soft); }
   .nav-mobile .pill { align-self: flex-start; margin-top: 6px; }
 
-  @media (max-width: 880px) {
+  @media (max-width: 750px) {
     .nav-links { display: none; }
     .nav-hamburger { display: inline-flex; }
     .nav-actions .pill { display: none; }
@@ -588,28 +588,30 @@
   .pillar-cta-slide { display: none; }
   .pillars-dots { display: none; }
 
-  @media (max-width: 880px) {
+  @media (max-width: 750px) {
     #hero { padding: 64px 20px 80px; }
     #expertise { padding: 64px 20px 80px; }
     #cta { padding: 48px 20px; }
 
-    /* Expertise carousel */
+    /* Expertise full-width stacked layout */
     .pillars-grid {
       display: flex;
+      flex-direction: column;
       grid-template-columns: none;
       gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 20px 20px;
-      margin: 0 -20px;
-      scrollbar-width: none;
+      overflow-x: visible;
+      scroll-snap-type: none;
+      -webkit-overflow-scrolling: auto;
+      padding: 4px 0 0;
+      margin: 0;
+      scrollbar-width: auto;
     }
-    .pillars-grid::-webkit-scrollbar { display: none; }
+    .pillars-grid::-webkit-scrollbar { display: auto; }
     .pillar-card, .pillar-cta-slide {
-      flex: 0 0 85%;
-      scroll-snap-align: center;
-      min-height: 420px;
+      flex: 0 0 auto;
+      width: 100%;
+      scroll-snap-align: none;
+      min-height: auto;
     }
     .pillar-cta-slide {
       display: flex;
@@ -627,7 +629,7 @@
     .pillar-cta-inner .pill { margin-top: 8px; }
 
     .pillars-dots {
-      display: flex; justify-content: center; gap: 8px;
+      display: none; justify-content: center; gap: 8px;
       margin-top: 16px;
     }
     .pillars-dots .dot {
@@ -1351,7 +1353,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOverl
 });
 
 // ───────── carousel dots ─────────
-const isMobileCarousel = () => window.matchMedia('(max-width: 880px)').matches;
+const isMobileCarousel = () => window.matchMedia('(max-width: 750px)').matches;
 const initCarousels = () => {
   if (!isMobileCarousel()) return;
   initCarouselDots('#expertise .pillars-grid', '.pillar-card, .pillar-cta-slide', '.pillars-dots');

@@ -60,6 +60,22 @@
     --radius-input: 14px;
 
     --max: 1200px;
+
+    /* Typography scaling */
+    --text-heading-xl: clamp(44px, 7.2vw, 104px);    /* hero h1 */
+    --text-heading-lg: clamp(36px, 4.4vw, 56px);     /* section h2 */
+    --text-heading-md: clamp(24px, 3.5vw, 32px);     /* card titles */
+    --text-heading-sm: clamp(18px, 2.8vw, 22px);     /* subsection */
+    --text-body: clamp(15px, 2vw, 17px);             /* body text */
+    --text-small: clamp(12px, 1.6vw, 14px);          /* labels, meta */
+
+    /* Spacing scaling */
+    --space-section-v: clamp(48px, 8vw, 96px);       /* vertical padding */
+    --space-block-v: clamp(40px, 6vw, 80px);         /* block spacing */
+    --space-padding-lg: clamp(20px, 3.5vw, 32px);    /* card/element padding */
+    --space-padding-md: clamp(16px, 2.5vw, 24px);    /* medium padding */
+    --space-gap-lg: clamp(16px, 2.5vw, 24px);        /* grid gaps */
+    --space-gap-md: clamp(12px, 1.8vw, 18px);        /* smaller gaps */
   }
 
   /* ───────── reset ───────── */
@@ -219,7 +235,7 @@
   .nav-mobile a:hover { background: var(--line-soft); }
   .nav-mobile .pill { align-self: flex-start; margin-top: 6px; }
 
-  @media (max-width: 880px) {
+  @media (max-width: 750px) {
     .nav-links { display: none; }
     .nav-hamburger { display: inline-flex; }
     .nav-actions .pill { display: none; }
@@ -267,7 +283,7 @@
   /* ───────── hero ───────── */
   #hero {
     position: relative;
-    padding: 96px 32px 120px;
+    padding: var(--space-section-v) 32px var(--space-block-v);
     text-align: center;
     overflow: hidden;
   }
@@ -319,10 +335,10 @@
 
   /* ───────── expertise ───────── */
   #expertise {
-    padding: 96px 32px 120px;
+    padding: var(--space-section-v) 32px var(--space-block-v);
   }
   .pillars-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-gap-lg);
   }
   .pillar-card {
     position: relative;
@@ -331,7 +347,7 @@
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(230,224,212,0.9);
     border-radius: var(--radius-card);
-    padding: 32px 32px 0;
+    padding: var(--space-padding-lg) var(--space-padding-lg) 0;
     overflow: hidden;
     min-height: 440px;
     display: flex; flex-direction: column;
@@ -348,15 +364,15 @@
   }
   .pillar-meta {
     position: relative; z-index: 1;
-    margin-bottom: 22px;
+    margin-bottom: var(--space-gap-md);
   }
   .pillar-meta h3 {
     font-family: var(--font-display); font-weight: 500;
-    font-size: 24px; line-height: 1.18; letter-spacing: -0.015em;
+    font-size: var(--text-heading-md); line-height: 1.18; letter-spacing: -0.015em;
     color: var(--ink); margin-top: 8px;
   }
   .pillar-meta p {
-    font-size: 14px; line-height: 1.55; color: var(--muted);
+    font-size: var(--text-small); line-height: 1.55; color: var(--muted);
     margin-top: 10px; max-width: 380px;
   }
 
@@ -533,11 +549,15 @@
 
   /* ───────── about ───────── */
   #about {
-    padding: 80px 32px 120px;
+    padding: var(--space-block-v) 32px var(--space-block-v);
+    text-align: center;
   }
   .about-cols {
     display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px;
     align-items: start;
+    margin: 0 auto;
+    max-width: 900px;
+    justify-items: center;
   }
   .about-right {
     position: relative;
@@ -656,16 +676,64 @@
     opacity: 0.55;
     transform: translateY(-2px);
   }
+
+  /* focus — what I tend to work on section */
+  #focus {
+    padding: var(--space-section-v) 32px var(--space-block-v);
+  }
+  #focus h2 {
+    font-size: var(--text-heading-lg);
+    margin-bottom: var(--space-padding-lg);
+    color: var(--ink);
+  }
+  .focus-card {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .focus-card-head {
+    margin-bottom: var(--space-padding-lg);
+  }
+  .focus-count {
+    font-family: var(--font-display);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .focus-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-gap-md);
+  }
+  .focus-list li {
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--ink-2);
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-gap-md);
+  }
+  .focus-list .idx {
+    font-family: var(--font-display);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--ink);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
   @media (max-width: 640px) {
     .about-focus ul { grid-template-columns: 1fr; row-gap: 8px; }
   }
-  @media (max-width: 880px) {
+  @media (max-width: 750px) {
     .focus-card { position: static; }
   }
 
   /* ───────── what's new ───────── */
   #whats-new {
-    padding: 80px 32px 120px;
+    padding: var(--space-block-v) 32px var(--space-block-v);
   }
   .substack-card {
     display: flex; gap: 24px; align-items: flex-start;
@@ -801,28 +869,30 @@
   .pillar-cta-slide { display: none; }
   .pillars-dots { display: none; }
 
-  @media (max-width: 880px) {
+  @media (max-width: 750px) {
     #hero { padding: 64px 20px 80px; }
     #expertise, #about, #whats-new { padding: 64px 20px 80px; }
     #cta { padding: 48px 20px; }
 
-    /* Expertise carousel */
+    /* Expertise full-width stacked layout */
     .pillars-grid {
       display: flex;
+      flex-direction: column;
       grid-template-columns: none;
       gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 20px 20px;
-      margin: 0 -20px;
-      scrollbar-width: none;
+      overflow-x: visible;
+      scroll-snap-type: none;
+      -webkit-overflow-scrolling: auto;
+      padding: 4px 0 0;
+      margin: 0;
+      scrollbar-width: auto;
     }
-    .pillars-grid::-webkit-scrollbar { display: none; }
+    .pillars-grid::-webkit-scrollbar { display: auto; }
     .pillar-card, .pillar-cta-slide {
-      flex: 0 0 85%;
-      scroll-snap-align: center;
-      min-height: 420px;
+      flex: 0 0 auto;
+      width: 100%;
+      scroll-snap-align: none;
+      min-height: auto;
     }
     .pillar-cta-slide {
       display: flex;
@@ -840,7 +910,7 @@
     .pillar-cta-inner .pill { margin-top: 8px; }
 
     .pillars-dots {
-      display: flex; justify-content: center; gap: 8px;
+      display: none; justify-content: center; gap: 8px;
       margin-top: 16px;
     }
     .pillars-dots .dot {
@@ -1133,8 +1203,8 @@
       Iuri Genovesi
     </a>
     <div class="nav-links">
-      <a href="/services">What I do</a>
       <a href="/#about">About</a>
+      <a href="/services">What I do</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
@@ -1147,8 +1217,8 @@
     </div>
   </div>
   <div class="nav-mobile" id="nav-mobile">
-    <a href="/services" class="nav-mobile-link">What I do</a>
     <a href="/#about" class="nav-mobile-link">About</a>
+    <a href="/services" class="nav-mobile-link">What I do</a>
     <a href="#contact" class="nav-mobile-link">Contact</a>
     <a href="#" class="pill pill-primary pill-sm nav-mobile-cta">Book audit ↓</a>
   </div>
@@ -1160,32 +1230,32 @@
     <div class="about-cols">
       <div class="about-left">
         <img src="iuri.jpeg" alt="Iuri Genovesi" class="about-photo" width="96" height="96" loading="lazy" decoding="async">
-        <div class="eyebrow">About</div>
         <h2>Hi, I'm Iuri.</h2>
         <p class="about-bio">A decade inside product and growth teams at subscription companies — enough to tell what actually moves numbers from what just feels like progress.</p>
         <p class="about-bio">Now I work with a few teams at a time on the one problem they can't crack internally. Based in Amsterdam, working globally.</p>
-        <div class="about-arrow-hint" aria-hidden="true">
-          <span>What I tend to work on</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
       </div>
-      <div class="about-right">
-        <div class="focus-card">
-          <div class="focus-card-head">
-            <div class="about-focus-label">What I tend to work on</div>
-            <div class="focus-count">5 areas</div>
-          </div>
-          <ol class="focus-list" id="about-focus">
-            <li><span class="idx">01</span><span>Product-led growth &amp; activation</span></li>
-            <li><span class="idx">02</span><span>Subscription, pricing &amp; packaging</span></li>
-            <li><span class="idx">03</span><span>Retention through habit design</span></li>
-            <li><span class="idx">04</span><span>AI where it's useful</span></li>
-            <li><span class="idx">05</span><span>B2C &amp; B2B growth strategy</span></li>
-          </ol>
-        </div>
-      </div>
+      <div class="about-right"></div>
     </div>
     <div class="about-dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- WHAT I TEND TO WORK ON -->
+<section id="focus">
+  <div class="container">
+    <h2>What I tend to work on</h2>
+    <div class="focus-card">
+      <div class="focus-card-head">
+        <div class="focus-count">5 areas</div>
+      </div>
+      <ol class="focus-list" id="about-focus">
+        <li><span class="idx">01</span><span>Product-led growth &amp; activation</span></li>
+        <li><span class="idx">02</span><span>Subscription, pricing &amp; packaging</span></li>
+        <li><span class="idx">03</span><span>Retention through habit design</span></li>
+        <li><span class="idx">04</span><span>AI where it's useful</span></li>
+        <li><span class="idx">05</span><span>B2C &amp; B2B growth strategy</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -1193,7 +1263,6 @@
 <section id="thoughts">
   <div class="container">
     <div class="section-head">
-      <div class="eyebrow">Thoughts</div>
       <h2>I write things down<br>as I figure them out.</h2>
     </div>
     <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="substack-card">

@@ -769,9 +769,23 @@
   }
   .footer-inner {
     max-width: var(--max); margin: 0 auto;
-    display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: 24px;
+    display: flex; flex-direction: column; gap: 40px;
   }
+  .footer-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .footer-contact {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .footer-contact .eyebrow {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--muted-2); font-weight: 500;
+  }
+  .contact-email {
+    font-size: 18px; font-weight: 500; color: var(--ink);
+    transition: color 0.2s ease;
+  }
+  .contact-email:hover { color: var(--accent); }
   .footer-socials { display: flex; align-items: center; gap: 8px; }
   .footer-socials a {
     color: var(--muted-2); padding: 8px;
@@ -780,7 +794,7 @@
   }
   .footer-socials a:hover { color: var(--ink); background: var(--line-soft); }
   .footer-socials svg { width: 18px; height: 18px; }
-  footer .copy { font-size: 13px; color: var(--muted-2); font-family: var(--font-display); }
+  footer .copy { font-size: 13px; color: var(--muted-2); font-family: var(--font-display); order: 3; }
 
   /* ───────── responsive ───────── */
   /* Desktop: hide mobile-only slides */
@@ -1115,13 +1129,13 @@
 <!-- NAV -->
 <nav id="navbar">
   <div class="container nav-inner">
-    <a href="#hero" class="brand">
+    <a href="/" class="brand">
       Iuri Genovesi
     </a>
     <div class="nav-links">
-      <a href="#expertise">What I do</a>
-      <a href="#about">About</a>
-      <a href="#whats-new">Writing</a>
+      <a href="/services">What I do</a>
+      <a href="/#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
       <a href="#" class="pill pill-primary pill-sm" id="nav-cta-btn">Book audit ↓</a>
@@ -1133,201 +1147,12 @@
     </div>
   </div>
   <div class="nav-mobile" id="nav-mobile">
-    <a href="#expertise" class="nav-mobile-link">What I do</a>
-    <a href="#about" class="nav-mobile-link">About</a>
-    <a href="#whats-new" class="nav-mobile-link">Writing</a>
+    <a href="/services" class="nav-mobile-link">What I do</a>
+    <a href="/#about" class="nav-mobile-link">About</a>
+    <a href="#contact" class="nav-mobile-link">Contact</a>
     <a href="#" class="pill pill-primary pill-sm nav-mobile-cta">Book audit ↓</a>
   </div>
 </nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">
-      Product · Growth · AI
-    </div>
-    <h1>Experience <em>liftoff</em> with<br>the product you already have</h1>
-    <p class="lede">
-      Subscription growth help for onboarding that leaks, pricing that doesn't click,
-      and AI pilots that stall. Ten years inside product teams, now a second set of eyes for yours.
-    </p>
-    <div class="hero-cta">
-      <a href="#" class="pill pill-primary" id="hero-cta-btn">
-        Book a free audit
-        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="pill pill-ghost">Read on Substack</a>
-    </div>
-    <p class="hero-note">5 minutes to fill out. Reply within 2 days.</p>
-  </div>
-</section>
-
-<!-- EXPERTISE -->
-<section id="expertise">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">What I do</div>
-      <h2>Four things I tend to get called in for.</h2>
-    </div>
-    <div class="pillars-grid">
-
-      <article class="pillar-card">
-        <div class="pillar-meta">
-          <div class="eyebrow accent">PLG</div>
-          <h3>Product-led growth</h3>
-          <p>Most subscription products leak between signup and first value. I find where, and fix it — no sales team required.</p>
-        </div>
-        <div class="mock">
-          <div class="mock-bar">
-            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
-          </div>
-          <div class="mock-body">
-            <div class="funnel">
-              <div class="funnel-row"><span class="funnel-label">Sign up</span><span class="funnel-bar" style="width: 100%;"></span><span class="funnel-num">100%</span></div>
-              <div class="funnel-row"><span class="funnel-label">Setup</span><span class="funnel-bar" style="width: 78%;"></span><span class="funnel-num">78%</span></div>
-              <div class="funnel-row"><span class="funnel-label">First value</span><span class="funnel-bar" style="width: 56%;"></span><span class="funnel-num">56%</span></div>
-              <div class="funnel-row"><span class="funnel-label">Day 7</span><span class="funnel-bar" style="width: 38%;"></span><span class="funnel-num">38%</span></div>
-              <div class="funnel-row"><span class="funnel-label">Day 30</span><span class="funnel-bar" style="width: 24%;"></span><span class="funnel-num">24%</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pillar-card">
-        <div class="pillar-meta">
-          <div class="eyebrow accent">Subscription</div>
-          <h3>Subscription strategy</h3>
-          <p>Pricing, packaging, trials, month-two cancels. I've built and broken enough of these to have opinions.</p>
-        </div>
-        <div class="mock">
-          <div class="mock-bar">
-            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
-          </div>
-          <div class="mock-body">
-            <div class="tiers">
-              <div class="tier-row"><span class="tier-name">Free</span><span class="tier-price">$0/mo</span></div>
-              <div class="tier-row"><span class="tier-name">Pro</span><span class="tier-price">$29/mo</span></div>
-              <div class="tier-row active"><span class="tier-name">Team — best for retention</span><span class="tier-price">$99/mo</span></div>
-              <div class="tier-row"><span class="tier-name">Enterprise</span><span class="tier-price">Custom</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pillar-card">
-        <div class="pillar-meta">
-          <div class="eyebrow accent">AI</div>
-          <h3>Where AI actually fits</h3>
-          <p>Teams either overbuild AI or quietly ignore it. I help you spot which parts of the product genuinely benefit.</p>
-        </div>
-        <div class="mock">
-          <div class="mock-bar">
-            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
-          </div>
-          <div class="mock-body">
-            <div class="prompt-row user">
-              <span class="prompt-avatar"></span>
-              <span>Why did our churn spike last month?</span>
-            </div>
-            <div class="prompt-row ai">
-              <span class="prompt-avatar"></span>
-              <span>Activation on the new flow dropped 12pp for users who skipped step 2…</span>
-            </div>
-            <div class="prompt-row user">
-              <span class="prompt-avatar"></span>
-              <span>Which cohort did it hit hardest?</span>
-            </div>
-            <div class="prompt-row ai">
-              <span class="prompt-avatar"></span>
-              <span>Trial users on mobile. 38% of last month's cancels came from that group alone.</span>
-            </div>
-            <div class="prompt-input">Ask anything about your funnel</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="pillar-card">
-        <div class="pillar-meta">
-          <div class="eyebrow accent">Retention</div>
-          <h3>Habits and retention</h3>
-          <p>Streaks and badges don't save anyone. There's usually a small set of early behaviours that do — I help you find them.</p>
-        </div>
-        <div class="mock">
-          <div class="mock-bar">
-            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
-          </div>
-          <div class="mock-body">
-            <div class="ret">
-              <div class="ret-chart">
-                <span class="ret-winner">Habit loop winning</span>
-                <svg viewBox="0 0 300 112" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="exp-grad" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0" stop-color="#6b7fff"/>
-                      <stop offset="1" stop-color="#b86bff"/>
-                    </linearGradient>
-                    <linearGradient id="exp-fill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#6b7fff" stop-opacity="0.22"/>
-                      <stop offset="1" stop-color="#b86bff" stop-opacity="0"/>
-                    </linearGradient>
-                  </defs>
-                  <g stroke="#eef0f5" stroke-width="1">
-                    <line x1="0" y1="20" x2="300" y2="20"/>
-                    <line x1="0" y1="56" x2="300" y2="56"/>
-                    <line x1="0" y1="92" x2="300" y2="92"/>
-                  </g>
-                  <!-- Control: 100 → 62 → 44 → 34 → 28 -->
-                  <path d="M6,8 L78,44 L150,62 L222,72 L294,78" fill="none" stroke="#c6cad6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
-                  <!-- Experiment fill -->
-                  <path d="M6,8 L78,28 L150,40 L222,46 L294,48 L294,104 L6,104 Z" fill="url(#exp-fill)"/>
-                  <!-- Experiment: 100 → 80 → 72 → 66 → 63 -->
-                  <path d="M6,8 L78,28 L150,40 L222,46 L294,48" fill="none" stroke="url(#exp-grad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <!-- Endpoint markers -->
-                  <circle cx="294" cy="78" r="3" fill="#fff" stroke="#c6cad6" stroke-width="1.5"/>
-                  <circle cx="294" cy="48" r="3.5" fill="#fff" stroke="#b86bff" stroke-width="2"/>
-                </svg>
-                <div class="ret-chart-x">
-                  <span>D1</span><span>D7</span><span>D14</span><span>D30</span>
-                </div>
-              </div>
-              <div class="ret-chart-legend">
-                <span><span class="dot ctrl"></span>Control</span>
-                <span><span class="dot exp"></span>Habit loop</span>
-              </div>
-              <div class="ret-snapshot">
-                <div class="ret-card">
-                  <div class="ret-card-label">D1 retention</div>
-                  <div class="ret-card-row"><span>Control</span><span>62%</span></div>
-                  <div class="ret-card-row exp"><span>Habit loop</span><span>80% <span class="ret-card-lift">+18pp</span></span></div>
-                </div>
-                <div class="ret-card">
-                  <div class="ret-card-label">D30 retention</div>
-                  <div class="ret-card-row"><span>Control</span><span>28%</span></div>
-                  <div class="ret-card-row exp"><span>Habit loop</span><span>63% <span class="ret-card-lift">+35pp</span></span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Mobile-only CTA slide -->
-      <article class="pillar-cta-slide" aria-hidden="true">
-        <div class="pillar-cta-inner">
-          <div class="eyebrow accent">Ready?</div>
-          <h3>Get a free audit</h3>
-          <p>5 minutes to fill out. I reply within 2 days.</p>
-          <a href="#" class="pill pill-primary" id="pillar-cta-btn">
-            Book a free audit
-            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </article>
-
-    </div>
-    <div class="pillars-dots" aria-hidden="true"></div>
-  </div>
-</section>
 
 <!-- ABOUT -->
 <section id="about">
@@ -1364,11 +1189,11 @@
   </div>
 </section>
 
-<!-- WHAT'S NEW -->
-<section id="whats-new">
+<!-- THOUGHTS -->
+<section id="thoughts">
   <div class="container">
     <div class="section-head">
-      <div class="eyebrow">Writing</div>
+      <div class="eyebrow">Thoughts</div>
       <h2>I write things down<br>as I figure them out.</h2>
     </div>
     <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="substack-card">
@@ -1418,22 +1243,28 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <a href="#hero" class="brand">
-      Iuri Genovesi
-    </a>
-    <div class="footer-socials">
-      <a href="https://www.linkedin.com/in/iurigenovesi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    <div class="footer-top">
+      <a href="/" class="brand">
+        Iuri Genovesi
       </a>
-      <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="Substack">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-      </a>
-      <a href="https://x.com/iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="X">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
-      <a href="https://github.com/iurigoesdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      </a>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/iurigenovesi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+        </a>
+        <a href="https://x.com/iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://github.com/iurigoesdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-contact" id="contact">
+      <div class="eyebrow">Get in touch</div>
+      <a href="mailto:hello@iurigenovesi.com" class="contact-email">hello@iurigenovesi.com</a>
     </div>
     <span class="copy">© <span id="year"></span> Iuri Genovesi</span>
   </div>

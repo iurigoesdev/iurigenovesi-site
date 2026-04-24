@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Iuri Genovesi</title>
+<meta name="description" content="Product-led growth, subscription strategy, AI adoption, and retention optimization for subscription businesses.">
+<meta name="author" content="Iuri Genovesi">
+<meta name="theme-color" content="#FFFFFF">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Services — Iuri Genovesi">
+<meta property="og:description" content="Product-led growth, subscription strategy, AI adoption, and retention optimization for subscription businesses.">
+<meta property="og:image" content="/iuri.jpeg">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@iurigenovesi">
+<meta name="twitter:title" content="Services — Iuri Genovesi">
+<meta name="twitter:description" content="Product-led growth, subscription strategy, AI adoption, and retention optimization for subscription businesses.">
+<meta name="twitter:image" content="/iuri.jpeg">
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b7fff'/%3E%3Ctext x='32' y='44' font-family='Geist,system-ui,sans-serif' font-size='34' font-weight='600' text-anchor='middle' fill='white'%3EIG%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/iuri.jpeg">
+<link rel="canonical" href="https://iurigenovesi.com/services">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ───────── tokens ───────── */
+  :root {
+    --bg: #f6f3ee;
+    --bg-2: #efeae1;
+    --ink: #15140f;
+    --ink-2: #2a2822;
+    --muted: #67645c;
+    --muted-2: #a29e95;
+    --line: #e6e0d4;
+    --line-soft: #ede7db;
+    --accent: #6b7fff;
+    --accent-soft: #e8eaff;
+    --halo-1: #e8efff;
+    --halo-2: #f4f0ff;
+    --surface: #15140f;
+    --warm: #efeae1;
+    --error: #B91C1C;
+
+    --font-display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --radius-pill: 999px;
+    --radius-card: 28px;
+    --radius-mock: 20px;
+    --radius-input: 14px;
+
+    --max: 1200px;
+  }
+
+  /* ───────── reset ───────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ───────── ambient aurora background ───────── */
+  .aurora {
+    position: fixed; inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .aurora::before {
+    width: 60vw; height: 60vw;
+    left: -10vw; top: -15vw;
+    background: radial-gradient(circle, #c9d4ff 0%, rgba(201,212,255,0) 65%);
+    animation: aurora-a 26s ease-in-out infinite;
+  }
+  .aurora::after {
+    width: 55vw; height: 55vw;
+    right: -12vw; top: 10vw;
+    background: radial-gradient(circle, #ffd9b8 0%, rgba(255,217,184,0) 65%);
+    animation: aurora-b 32s ease-in-out infinite;
+  }
+  .aurora-c, .aurora-d {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    will-change: transform;
+  }
+  .aurora-c {
+    width: 50vw; height: 50vw;
+    left: 20vw; top: 55vw;
+    background: radial-gradient(circle, #e6d4ff 0%, rgba(230,212,255,0) 65%);
+    animation: aurora-c 34s ease-in-out infinite;
+  }
+  .aurora-d {
+    width: 45vw; height: 45vw;
+    right: 10vw; bottom: -5vw;
+    background: radial-gradient(circle, #bce5d7 0%, rgba(188,229,215,0) 65%);
+    animation: aurora-d 30s ease-in-out infinite;
+  }
+  .aurora-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+  }
+  @keyframes aurora-a {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(8vw, 6vw) scale(1.15); }
+  }
+  @keyframes aurora-b {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-10vw, 8vw) scale(1.1); }
+  }
+  @keyframes aurora-c {
+    0%, 100% { transform: translate(0, 0) scale(1.05); }
+    50% { transform: translate(-6vw, -8vw) scale(0.95); }
+  }
+  @keyframes aurora-d {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(6vw, -6vw) scale(1.12); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aurora::before, .aurora::after, .aurora-c, .aurora-d { animation: none; }
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+
+  /* ───────── brand mark ───────── */
+  .brand-mark {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: conic-gradient(from 200deg at 50% 60%, #ff8a4c, #6b7fff, #5ec8b8, #ff8a4c);
+    mask: radial-gradient(circle at 50% 65%, transparent 30%, #000 31%);
+    -webkit-mask: radial-gradient(circle at 50% 65%, transparent 30%, #000 31%);
+    clip-path: polygon(50% 5%, 95% 95%, 5% 95%);
+    filter: blur(0.3px);
+  }
+
+  /* ───────── nav ───────── */
+  nav#navbar {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    background: rgba(246,243,238,0.7);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  nav#navbar.scrolled { border-bottom-color: var(--line-soft); background: rgba(246,243,238,0.88); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; padding: 18px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-weight: 600; font-size: 17px;
+    letter-spacing: -0.01em; color: var(--ink);
+  }
+  .nav-links {
+    display: flex; gap: 4px;
+    font-family: var(--font-display); font-weight: 500; font-size: 15px;
+    color: var(--ink-2);
+  }
+  .nav-links a {
+    padding: 8px 14px; border-radius: var(--radius-pill);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-links a:hover { background: var(--line-soft); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-hamburger {
+    display: none; padding: 8px; border-radius: 10px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.65);
+    border: 1px solid var(--line);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-hamburger:hover { background: var(--line-soft); border-color: var(--line); }
+  .nav-hamburger svg { width: 22px; height: 22px; stroke-width: 2.4; }
+  .nav-mobile {
+    display: none; flex-direction: column; gap: 6px;
+    padding: 12px 32px 24px; background: rgba(246,243,238,0.96);
+    border-top: 1px solid var(--line-soft);
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    padding: 12px 14px; border-radius: 12px;
+    font-family: var(--font-display); font-weight: 500; font-size: 16px;
+    color: var(--ink-2);
+  }
+  .nav-mobile a:hover { background: var(--line-soft); }
+  .nav-mobile .pill { align-self: flex-start; margin-top: 6px; }
+
+  @media (max-width: 750px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: inline-flex; }
+    .nav-actions .pill { display: none; }
+  }
+
+  /* ───────── pill buttons ───────── */
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display); font-weight: 500; font-size: 15px;
+    letter-spacing: -0.005em;
+    transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    white-space: nowrap;
+  }
+  .pill-primary { background: var(--surface); color: #fff; }
+  .pill-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+  .pill-ghost {
+    background: rgba(255,255,255,0.6); color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    backdrop-filter: blur(6px);
+  }
+  .pill-ghost:hover { background: rgba(255,255,255,0.85); transform: translateY(-1px); }
+  .pill-sm { padding: 9px 16px; font-size: 14px; }
+  .pill-lg { padding: 15px 26px; font-size: 16px; }
+
+  /* ───────── shared section bits ───────── */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-display); font-weight: 500; font-size: 14px;
+    letter-spacing: -0.005em;
+    color: var(--muted);
+  }
+  .eyebrow.accent { color: var(--accent); font-weight: 500; font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; }
+  .section-head { margin-bottom: 56px; max-width: 720px; }
+  .section-head .eyebrow { margin-bottom: 14px; }
+  .section-head h2 {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.06; letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  /* ───────── hero ───────── */
+  #hero {
+    position: relative;
+    padding: 96px 32px 120px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-particles {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 0;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1080px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-weight: 600; font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+  .hero-eyebrow .brand-mark { width: 18px; height: 18px; }
+
+  #hero h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(44px, 7.2vw, 104px);
+    line-height: 1.02; letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  #hero h1 em {
+    font-style: normal;
+    background: linear-gradient(95deg, #6b7fff 0%, #b86bff 60%, #ff8a4c 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lede {
+    font-size: 17px; color: var(--muted);
+    max-width: 640px; margin: 0 auto 36px;
+    line-height: 1.5;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .hero-note {
+    font-size: 13px; color: var(--muted);
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  /* ───────── expertise ───────── */
+  #expertise {
+    padding: 96px 32px 120px;
+  }
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .pillar-card {
+    position: relative;
+    background: rgba(255,253,248,0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(230,224,212,0.9);
+    border-radius: var(--radius-card);
+    padding: 32px 32px 0;
+    overflow: hidden;
+    min-height: 440px;
+    display: flex; flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .pillar-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -22px rgba(40,60,140,0.22);
+  }
+  .pillar-card::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120% 70% at 50% 0%, rgba(107,127,255,0.1), transparent 60%);
+    pointer-events: none;
+  }
+  .pillar-meta {
+    position: relative; z-index: 1;
+    margin-bottom: 22px;
+  }
+  .pillar-meta h3 {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 24px; line-height: 1.18; letter-spacing: -0.015em;
+    color: var(--ink); margin-top: 8px;
+  }
+  .pillar-meta p {
+    font-size: 14px; line-height: 1.55; color: var(--muted);
+    margin-top: 10px; max-width: 380px;
+  }
+
+  .mock {
+    position: relative; z-index: 1;
+    margin-top: auto;
+    background: #fff;
+    border: 1px solid #e9ecf2;
+    border-radius: var(--radius-mock);
+    box-shadow: 0 14px 30px -18px rgba(40,60,140,0.25);
+    overflow: hidden;
+    transform: translateY(8px);
+  }
+  .mock-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f1f5;
+    background: #fbfbfd;
+  }
+  .mock-dot { width: 10px; height: 10px; border-radius: 50%; background: #e6e6ea; }
+  .mock-dot.r { background: #ff5f57; }
+  .mock-dot.y { background: #febc2e; }
+  .mock-dot.g { background: #28c840; }
+  .mock-body { padding: 16px; min-height: 170px; font-size: 12px; color: var(--muted); }
+
+  /* mock — funnel */
+  .funnel { display: flex; flex-direction: column; gap: 8px; }
+  .funnel-row {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+  }
+  .funnel-bar {
+    height: 22px; border-radius: 6px;
+    background: linear-gradient(90deg, #6b7fff, #a78bff);
+    flex-shrink: 0;
+  }
+  .funnel-label { font-size: 11px; color: var(--ink-2); width: 78px; }
+  .funnel-num { font-size: 11px; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  /* mock — pricing tiers */
+  .tiers { display: flex; flex-direction: column; gap: 8px; }
+  .tier-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #eef0f5; border-radius: 12px;
+    background: #fff;
+    font-family: var(--font-display);
+  }
+  .tier-row.active {
+    border-color: transparent;
+    background: linear-gradient(120deg, #eef1ff, #f6efff);
+    box-shadow: inset 0 0 0 1px rgba(107,127,255,0.25);
+  }
+  .tier-name { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .tier-row.active .tier-name { color: var(--accent); }
+  .tier-price { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tier-row.active .tier-price { color: var(--ink); font-weight: 500; }
+
+  /* mock — AI prompt */
+  .prompt-row {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 9px 11px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 12px; line-height: 1.4;
+  }
+  .prompt-row.user { background: #f4f5fa; }
+  .prompt-row.ai { background: linear-gradient(120deg, #eef1ff, #f6efff); }
+  .prompt-avatar { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); flex-shrink: 0; }
+  .prompt-row.ai .prompt-avatar { background: var(--accent); }
+  .prompt-input {
+    margin-top: 10px;
+    border: 1px solid #e6e8ef; border-radius: 12px;
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted-2);
+  }
+  .prompt-input::after {
+    content: "→"; margin-left: auto;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-size: 13px;
+  }
+
+  /* mock — retention experiment */
+  .ret { display: flex; flex-direction: column; gap: 12px; }
+  .ret-chart {
+    position: relative;
+    padding: 14px 4px 8px;
+    background:
+      linear-gradient(180deg, rgba(107,127,255,0.04), transparent 60%),
+      #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+  }
+  .ret-chart svg { display: block; width: 100%; height: 112px; }
+  .ret-chart-legend {
+    display: flex; gap: 14px; justify-content: flex-end;
+    padding: 0 6px 2px;
+    font-family: var(--font-display); font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .ret-chart-legend .dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    margin-right: 5px; vertical-align: middle;
+  }
+  .ret-chart-legend .dot.ctrl { background: #c6cad6; }
+  .ret-chart-legend .dot.exp { background: linear-gradient(135deg, #6b7fff, #a78bff); }
+  .ret-chart-x {
+    display: flex; justify-content: space-between;
+    padding: 4px 6px 0;
+    font-family: var(--font-display); font-size: 9px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .ret-winner {
+    position: absolute; top: 10px; left: 12px;
+    font-family: var(--font-display);
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px;
+    background: rgba(107,127,255,0.08);
+    border-radius: 999px;
+  }
+  .ret-winner::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(107,127,255,0.18);
+  }
+  .ret-snapshot {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .ret-card {
+    padding: 10px 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: #fff;
+    font-family: var(--font-display);
+  }
+  .ret-card-label {
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted-2); margin-bottom: 4px;
+  }
+  .ret-card-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    font-size: 11px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ret-card-row.exp { color: var(--ink); font-weight: 500; margin-top: 2px; }
+  .ret-card-lift {
+    font-size: 11px; font-weight: 500; letter-spacing: -0.01em;
+    background: linear-gradient(95deg, #6b7fff 0%, #b86bff 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ───────── CTA banner ───────── */
+  #cta {
+    padding: 80px 32px;
+  }
+  .cta-inner {
+    background: var(--surface);
+    color: #fff;
+    border-radius: var(--radius-card);
+    padding: 56px 48px;
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 28px;
+    position: relative; overflow: hidden;
+  }
+  .cta-inner::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(80% 100% at 100% 0%, rgba(107,127,255,0.45), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-text { position: relative; z-index: 1; max-width: 540px; }
+  #cta h2 {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.1; letter-spacing: -0.025em;
+    color: #fff; margin-bottom: 10px;
+  }
+  #cta p { font-size: 16px; color: rgba(255,255,255,0.65); }
+  .cta-inner .pill {
+    position: relative; z-index: 1;
+    background: #fff; color: var(--ink);
+  }
+  .cta-inner .pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  }
+
+  /* ───────── footer ───────── */
+  footer {
+    padding: 48px 32px 56px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-inner {
+    max-width: var(--max); margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 24px;
+  }
+  .footer-socials { display: flex; align-items: center; gap: 8px; }
+  .footer-socials a {
+    color: var(--muted-2); padding: 8px;
+    border-radius: 10px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .footer-socials a:hover { color: var(--ink); background: var(--line-soft); }
+  .footer-socials svg { width: 18px; height: 18px; }
+  footer .copy { font-size: 13px; color: var(--muted-2); font-family: var(--font-display); }
+
+  #contact { scroll-margin-top: 80px; }
+  .contact-section {
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 420px;
+  }
+  .contact-label { font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--muted); }
+  .contact-email {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 15px; color: var(--accent);
+    transition: color 0.15s ease;
+  }
+  .contact-email:hover { color: var(--ink); }
+
+  /* ───────── responsive ───────── */
+  /* Desktop: hide mobile-only slides */
+  .pillar-cta-slide { display: none; }
+  .pillars-dots { display: none; }
+
+  @media (max-width: 750px) {
+    #hero { padding: 64px 20px 80px; }
+    #expertise { padding: 64px 20px 80px; }
+    #cta { padding: 48px 20px; }
+
+    /* Expertise full-width stacked layout */
+    .pillars-grid {
+      display: flex;
+      flex-direction: column;
+      grid-template-columns: none;
+      gap: 16px;
+      overflow-x: visible;
+      scroll-snap-type: none;
+      -webkit-overflow-scrolling: auto;
+      padding: 4px 0 0;
+      margin: 0;
+      scrollbar-width: auto;
+    }
+    .pillars-grid::-webkit-scrollbar { display: auto; }
+    .pillar-card, .pillar-cta-slide {
+      flex: 0 0 auto;
+      width: 100%;
+      scroll-snap-align: none;
+      min-height: auto;
+    }
+    .pillar-cta-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(107,127,255,0.08), rgba(255,253,248,0.65));
+      border: 1px solid rgba(230,224,212,0.9);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      text-align: center;
+    }
+    .pillar-cta-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .pillar-cta-inner h3 { font-size: 28px; margin: 0; }
+    .pillar-cta-inner p { color: var(--muted); margin: 0; font-size: 15px; }
+    .pillar-cta-inner .pill { margin-top: 8px; }
+
+    .pillars-dots {
+      display: none; justify-content: center; gap: 8px;
+      margin-top: 16px;
+    }
+    .pillars-dots .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--line); transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .pillars-dots .dot.active {
+      background: var(--accent); transform: scale(1.3);
+    }
+
+    .cta-inner { padding: 36px 28px; }
+    footer { padding: 40px 24px 56px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+
+  /* ───────── particles ───────── */
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(4px, -6px); }
+  }
+
+  /* ───────── modal ───────── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(10,10,10,0.55); backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: flex-start; justify-content: center; padding: 48px 24px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 24px; width: 100%;
+    max-width: 540px; max-height: calc(100vh - 96px); overflow-y: auto;
+    padding: 36px; position: relative;
+    box-shadow: 0 30px 80px -20px rgba(10,10,30,0.45);
+    border: 1px solid var(--line);
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; color: var(--muted);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .modal-close:hover { background: var(--line-soft); color: var(--ink); }
+  .modal-close svg { width: 18px; height: 18px; }
+  .modal h2 {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 26px; letter-spacing: -0.02em; line-height: 1.15;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 26px; line-height: 1.5; }
+
+  .wizard-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .wizard-progress-text {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 12px; color: var(--muted-2); letter-spacing: 0.04em;
+    text-transform: uppercase; flex-shrink: 0;
+  }
+  .wizard-progress-bar { flex: 1; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .wizard-progress-fill {
+    height: 100%; width: 20%;
+    background: linear-gradient(90deg, var(--accent), #b86bff);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .wizard-step { display: none; }
+  .wizard-step.active { display: block; animation: stepIn 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes stepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .wizard-q {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 22px; letter-spacing: -0.015em; line-height: 1.25;
+    color: var(--ink); margin-bottom: 8px;
+  }
+  .wizard-hint { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+  .option-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+  .option-card {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; text-align: left;
+    padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: var(--radius-input);
+    font-size: 14px; color: var(--ink); background: #fff;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .option-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .option-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .option-card.selected {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--accent-soft), #f6efff);
+    box-shadow: inset 0 0 0 1px rgba(107,127,255,0.4);
+    font-weight: 500;
+  }
+  .option-card .check {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 1px solid var(--line); flex-shrink: 0;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    margin-left: 12px;
+  }
+  .option-card.selected .check { border-color: var(--accent); background: var(--accent); }
+  .option-card.selected .check::after { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: var(--radius-pill);
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 13px; color: var(--ink-2); background: #fff;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover:not(:disabled) { border-color: var(--accent); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip.selected {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--accent-soft), #f6efff);
+    box-shadow: inset 0 0 0 1px rgba(107,127,255,0.4);
+    color: var(--accent);
+  }
+  .chip:disabled { opacity: 0.4; cursor: not-allowed; }
+  .chip-counter { font-family: var(--font-display); font-size: 12px; color: var(--muted-2); margin-bottom: 8px; }
+
+  .form-field { margin-bottom: 18px; }
+  .form-label {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); display: block; margin-bottom: 6px;
+  }
+  .form-note { font-size: 12px; color: var(--muted-2); margin-bottom: 8px; }
+  .form-field input, .form-field textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: var(--radius-input);
+    font-size: 14px; font-family: var(--font-body);
+    color: var(--ink); outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    background: #fff;
+  }
+  .form-field input:focus, .form-field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(107,127,255,0.18);
+  }
+  .form-field textarea { resize: vertical; min-height: 88px; }
+  .form-field input.error, .form-field textarea.error { border-color: var(--error); }
+  .field-error { font-size: 12px; color: var(--error); margin-top: 6px; }
+  .form-error-banner {
+    background: #FEF2F2; color: #991B1B;
+    padding: 10px 14px; border-radius: 12px;
+    font-size: 13px; margin-bottom: 16px;
+    border: 1px solid #FECACA;
+  }
+  .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  .wizard-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 24px;
+  }
+  .btn-back {
+    font-family: var(--font-display); font-weight: 500; font-size: 14px;
+    color: var(--muted); padding: 10px 0;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-back:hover { color: var(--ink); }
+  .btn-back:disabled { opacity: 0; pointer-events: none; }
+  .btn-back svg { width: 14px; height: 14px; }
+  .btn-continue {
+    flex: 1; max-width: 220px;
+    padding: 13px 20px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display); font-weight: 500; font-size: 15px;
+    color: #fff; background: var(--surface);
+    transition: background 0.15s ease, opacity 0.15s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    position: relative;
+  }
+  .btn-continue:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+  .btn-continue:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-continue.loading { color: transparent; pointer-events: none; }
+  .btn-continue.loading::after {
+    content: ''; position: absolute; inset: 0; margin: auto;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .form-success { text-align: center; padding: 32px 0 8px; }
+  .form-success h3 {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 22px; letter-spacing: -0.015em;
+    color: var(--ink); margin-bottom: 8px;
+  }
+  .form-success p { font-size: 14px; color: var(--muted); }
+
+  .arrow-icon { width: 16px; height: 16px; }
+
+  @media (max-width: 600px) {
+    .modal { padding: 28px 22px; border-radius: 20px; }
+    .modal-overlay { padding: 24px 16px; }
+  }
+</style>
+
+<!-- PostHog: loaded async, init after config fetch from /api/posthog-config -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+(function(){
+  fetch('/api/posthog-config').then(r=>r.json()).then(cfg=>{
+    if(!cfg.apiKey) return;
+    posthog.init(cfg.apiKey, {
+      api_host: cfg.host || 'https://eu.i.posthog.com',
+      person_profiles: 'identified_only',
+      capture_pageview: true,
+      capture_pageleave: true,
+      autocapture: true,
+    });
+  }).catch(()=>{});
+})();
+</script>
+</head>
+<body>
+
+<!-- ambient aurora -->
+<div class="aurora" aria-hidden="true">
+  <span class="aurora-c"></span>
+  <span class="aurora-d"></span>
+  <span class="aurora-grain"></span>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="brand">
+      Iuri Genovesi
+    </a>
+    <div class="nav-links">
+      <a href="/services">What I do</a>
+      <a href="/#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="pill pill-primary pill-sm" id="nav-cta-btn">Book audit ↓</a>
+      <button class="nav-hamburger" id="hamburger-btn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="/services" class="nav-mobile-link">What I do</a>
+    <a href="/#about" class="nav-mobile-link">About</a>
+    <a href="#contact" class="nav-mobile-link">Contact</a>
+    <a href="#" class="pill pill-primary pill-sm nav-mobile-cta">Book audit ↓</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      Product · Growth · AI
+    </div>
+    <h1>Experience <em>liftoff</em> with<br>the product you already have</h1>
+    <p class="lede">
+      Subscription growth help for onboarding that leaks, pricing that doesn't click,
+      and AI pilots that stall. Ten years inside product teams, now a second set of eyes for yours.
+    </p>
+    <div class="hero-cta">
+      <a href="#" class="pill pill-primary" id="hero-cta-btn">
+        Book a free audit
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="pill pill-ghost">Read on Substack</a>
+    </div>
+    <p class="hero-note">5 minutes to fill out. Reply within 2 days.</p>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">What I do</div>
+      <h2>Four things I tend to get called in for.</h2>
+    </div>
+    <div class="pillars-grid">
+
+      <article class="pillar-card">
+        <div class="pillar-meta">
+          <div class="eyebrow accent">PLG</div>
+          <h3>Product-led growth</h3>
+          <p>Most subscription products leak between signup and first value. I find where, and fix it — no sales team required.</p>
+        </div>
+        <div class="mock">
+          <div class="mock-bar">
+            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+          </div>
+          <div class="mock-body">
+            <div class="funnel">
+              <div class="funnel-row"><span class="funnel-label">Sign up</span><span class="funnel-bar" style="width: 100%;"></span><span class="funnel-num">100%</span></div>
+              <div class="funnel-row"><span class="funnel-label">Setup</span><span class="funnel-bar" style="width: 78%;"></span><span class="funnel-num">78%</span></div>
+              <div class="funnel-row"><span class="funnel-label">First value</span><span class="funnel-bar" style="width: 56%;"></span><span class="funnel-num">56%</span></div>
+              <div class="funnel-row"><span class="funnel-label">Day 7</span><span class="funnel-bar" style="width: 38%;"></span><span class="funnel-num">38%</span></div>
+              <div class="funnel-row"><span class="funnel-label">Day 30</span><span class="funnel-bar" style="width: 24%;"></span><span class="funnel-num">24%</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-meta">
+          <div class="eyebrow accent">Subscription</div>
+          <h3>Subscription strategy</h3>
+          <p>Pricing, packaging, trials, month-two cancels. I've built and broken enough of these to have opinions.</p>
+        </div>
+        <div class="mock">
+          <div class="mock-bar">
+            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+          </div>
+          <div class="mock-body">
+            <div class="tiers">
+              <div class="tier-row"><span class="tier-name">Free</span><span class="tier-price">$0/mo</span></div>
+              <div class="tier-row"><span class="tier-name">Pro</span><span class="tier-price">$29/mo</span></div>
+              <div class="tier-row active"><span class="tier-name">Team — best for retention</span><span class="tier-price">$99/mo</span></div>
+              <div class="tier-row"><span class="tier-name">Enterprise</span><span class="tier-price">Custom</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-meta">
+          <div class="eyebrow accent">AI</div>
+          <h3>Where AI actually fits</h3>
+          <p>Teams either overbuild AI or quietly ignore it. I help you spot which parts of the product genuinely benefit.</p>
+        </div>
+        <div class="mock">
+          <div class="mock-bar">
+            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+          </div>
+          <div class="mock-body">
+            <div class="prompt-row user">
+              <span class="prompt-avatar"></span>
+              <span>Why did our churn spike last month?</span>
+            </div>
+            <div class="prompt-row ai">
+              <span class="prompt-avatar"></span>
+              <span>Activation on the new flow dropped 12pp for users who skipped step 2…</span>
+            </div>
+            <div class="prompt-row user">
+              <span class="prompt-avatar"></span>
+              <span>Which cohort did it hit hardest?</span>
+            </div>
+            <div class="prompt-row ai">
+              <span class="prompt-avatar"></span>
+              <span>Trial users on mobile. 38% of last month's cancels came from that group alone.</span>
+            </div>
+            <div class="prompt-input">Ask anything about your funnel</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-meta">
+          <div class="eyebrow accent">Retention</div>
+          <h3>Habits and retention</h3>
+          <p>Streaks and badges don't save anyone. There's usually a small set of early behaviours that do — I help you find them.</p>
+        </div>
+        <div class="mock">
+          <div class="mock-bar">
+            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+          </div>
+          <div class="mock-body">
+            <div class="ret">
+              <div class="ret-chart">
+                <span class="ret-winner">Habit loop winning</span>
+                <svg viewBox="0 0 300 112" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="exp-grad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#6b7fff"/>
+                      <stop offset="1" stop-color="#b86bff"/>
+                    </linearGradient>
+                    <linearGradient id="exp-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#6b7fff" stop-opacity="0.22"/>
+                      <stop offset="1" stop-color="#b86bff" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <g stroke="#eef0f5" stroke-width="1">
+                    <line x1="0" y1="20" x2="300" y2="20"/>
+                    <line x1="0" y1="56" x2="300" y2="56"/>
+                    <line x1="0" y1="92" x2="300" y2="92"/>
+                  </g>
+                  <!-- Control: 100 → 62 → 44 → 34 → 28 -->
+                  <path d="M6,8 L78,44 L150,62 L222,72 L294,78" fill="none" stroke="#c6cad6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+                  <!-- Experiment fill -->
+                  <path d="M6,8 L78,28 L150,40 L222,46 L294,48 L294,104 L6,104 Z" fill="url(#exp-fill)"/>
+                  <!-- Experiment: 100 → 80 → 72 → 66 → 63 -->
+                  <path d="M6,8 L78,28 L150,40 L222,46 L294,48" fill="none" stroke="url(#exp-grad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Endpoint markers -->
+                  <circle cx="294" cy="78" r="3" fill="#fff" stroke="#c6cad6" stroke-width="1.5"/>
+                  <circle cx="294" cy="48" r="3.5" fill="#fff" stroke="#b86bff" stroke-width="2"/>
+                </svg>
+                <div class="ret-chart-x">
+                  <span>D1</span><span>D7</span><span>D14</span><span>D30</span>
+                </div>
+              </div>
+              <div class="ret-chart-legend">
+                <span><span class="dot ctrl"></span>Control</span>
+                <span><span class="dot exp"></span>Habit loop</span>
+              </div>
+              <div class="ret-snapshot">
+                <div class="ret-card">
+                  <div class="ret-card-label">D1 retention</div>
+                  <div class="ret-card-row"><span>Control</span><span>62%</span></div>
+                  <div class="ret-card-row exp"><span>Habit loop</span><span>80% <span class="ret-card-lift">+18pp</span></span></div>
+                </div>
+                <div class="ret-card">
+                  <div class="ret-card-label">D30 retention</div>
+                  <div class="ret-card-row"><span>Control</span><span>28%</span></div>
+                  <div class="ret-card-row exp"><span>Habit loop</span><span>63% <span class="ret-card-lift">+35pp</span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mobile-only CTA slide -->
+      <article class="pillar-cta-slide" aria-hidden="true">
+        <div class="pillar-cta-inner">
+          <div class="eyebrow accent">Ready?</div>
+          <h3>Get a free audit</h3>
+          <p>5 minutes to fill out. I reply within 2 days.</p>
+          <a href="#" class="pill pill-primary" id="pillar-cta-btn">
+            Book a free audit
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+    <div class="pillars-dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Want me to take a look?</h2>
+        <p>Five quick questions about where you are and what's bugging you. I'll reply within a couple of days.</p>
+      </div>
+      <a href="#" class="pill pill-lg" id="cta-btn">
+        Get my free audit
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="brand">
+      Iuri Genovesi
+    </a>
+    <div class="footer-socials">
+      <a href="https://www.linkedin.com/in/iurigenovesi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+      </a>
+      <a href="https://x.com/iurigenovesi" target="_blank" rel="noopener noreferrer" aria-label="X">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://github.com/iurigoesdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+    </div>
+    <span class="copy">© <span id="year"></span> Iuri Genovesi</span>
+  </div>
+  <div id="contact" class="footer-inner" style="margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 8px;">
+    <div class="contact-section">
+      <div class="contact-label">Get in touch</div>
+      <a href="mailto:hello@iurigenovesi.com" class="contact-email">hello@iurigenovesi.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modal-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18 18 6M6 6l12 12" stroke-linecap="round"/></svg>
+    </button>
+    <div id="modal-form-view">
+      <h2>A free look at your growth.</h2>
+      <p class="modal-sub">Five short questions about where you are and what's stuck. I'll go through your answers and come back with something useful within a couple of days.</p>
+
+      <div class="wizard-progress" aria-hidden="true">
+        <span class="wizard-progress-text"><span id="wizard-step-num">1</span> of 5</span>
+        <div class="wizard-progress-bar"><div class="wizard-progress-fill" id="wizard-progress-fill"></div></div>
+      </div>
+
+      <form id="contact-form" novalidate autocomplete="on">
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="wizard-step active">
+          <label class="wizard-q">What's your product about?</label>
+          <div class="option-list">
+            <button type="button" class="option-card" data-value="b2b">B2B SaaS <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="b2c">B2C (consumer app) <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="marketplace">Marketplace <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="other">Other <span class="check"></span></button>
+          </div>
+        </div>
+
+        <div class="wizard-step">
+          <label class="wizard-q">What's your biggest challenge?</label>
+          <div class="option-list">
+            <button type="button" class="option-card" data-value="growth">Getting customers in the door <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="retention">Keeping them around <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="pricing">Pricing and packaging <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="ai">Using AI effectively <span class="check"></span></button>
+          </div>
+        </div>
+
+        <div class="wizard-step">
+          <label class="wizard-q">What's your MRR?</label>
+          <div class="option-list">
+            <button type="button" class="option-card" data-value="pre">Pre-launch or $0 <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="1k">$1k–$10k/mo <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="10k">$10k–$100k/mo <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="100k">$100k+/mo <span class="check"></span></button>
+          </div>
+        </div>
+
+        <div class="wizard-step">
+          <label class="wizard-q">How many people are on your team?</label>
+          <div class="option-list">
+            <button type="button" class="option-card" data-value="solo">Just me <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="small">2–5 people <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="medium">6–15 people <span class="check"></span></button>
+            <button type="button" class="option-card" data-value="large">16+ people <span class="check"></span></button>
+          </div>
+        </div>
+
+        <div class="wizard-step">
+          <label class="wizard-q">What's your email?</label>
+          <p class="wizard-hint">I'll reach out here with some initial thoughts.</p>
+          <div class="form-field">
+            <input type="email" name="email" placeholder="you@yourcompany.com" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Anything else I should know?</label>
+            <textarea name="notes" placeholder="Optional. Give me context."></textarea>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn-back" id="btn-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-continue" id="btn-continue">Continue</button>
+        </div>
+      </form>
+    </div>
+    <div id="modal-success-view" style="display: none;">
+      <div class="form-success">
+        <h3>Got it!</h3>
+        <p>I'll take a look and get back to you within 2 days.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ───────── footer year ─────────
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ───────── nav scroll behaviour ─────────
+const navbar = document.getElementById('navbar');
+const hamburgerBtn = document.getElementById('hamburger-btn');
+const navMobile = document.getElementById('nav-mobile');
+const navMobileLinks = navMobile.querySelectorAll('a');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 0);
+});
+
+hamburgerBtn.addEventListener('click', () => navMobile.classList.toggle('open'));
+navMobileLinks.forEach(link => link.addEventListener('click', () => navMobile.classList.remove('open')));
+
+// ───────── modal logic ─────────
+const modalOverlay = document.getElementById('modal-overlay');
+const modalClose = document.getElementById('modal-close');
+const contactForm = document.getElementById('contact-form');
+const formView = document.getElementById('modal-form-view');
+const successView = document.getElementById('modal-success-view');
+const wizardSteps = document.querySelectorAll('.wizard-step');
+const btnBack = document.getElementById('btn-back');
+const btnContinue = document.getElementById('btn-continue');
+const wizardProgressFill = document.getElementById('wizard-progress-fill');
+const wizardStepNum = document.getElementById('wizard-step-num');
+let currentStep = 0;
+let formData = {};
+
+function openModal(source) {
+  modalOverlay.classList.add('open');
+  currentStep = 0;
+  formData = {};
+  updateWizardUI();
+  document.body.style.overflow = 'hidden';
+  if (window.posthog) posthog.capture('audit_form_opened', { source });
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+  formView.style.display = 'block';
+  successView.style.display = 'none';
+}
+
+function updateWizardUI() {
+  wizardSteps.forEach((step, i) => step.classList.toggle('active', i === currentStep));
+  const percentage = ((currentStep + 1) / wizardSteps.length) * 100;
+  wizardProgressFill.style.width = percentage + '%';
+  wizardStepNum.textContent = currentStep + 1;
+  btnBack.disabled = currentStep === 0;
+  const isLastStep = currentStep === wizardSteps.length - 1;
+  btnContinue.textContent = isLastStep ? 'Submit' : 'Continue';
+}
+
+function getStepValue() {
+  const currentStepEl = wizardSteps[currentStep];
+  const selectedCard = currentStepEl.querySelector('.option-card.selected');
+  const emailInput = currentStepEl.querySelector('input[name="email"]');
+  const notesInput = currentStepEl.querySelector('textarea[name="notes"]');
+  if (selectedCard) return selectedCard.dataset.value;
+  if (emailInput) return emailInput.value;
+  if (notesInput) return notesInput.value;
+  return null;
+}
+
+wizardSteps.forEach((step, idx) => {
+  const optionCards = step.querySelectorAll('.option-card');
+  optionCards.forEach(card => {
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      optionCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      const keys = ['product_type', 'challenge', 'mrr', 'team_size'];
+      formData[keys[idx]] = card.dataset.value;
+    });
+  });
+});
+
+btnBack.addEventListener('click', () => {
+  if (currentStep > 0) {
+    currentStep--;
+    updateWizardUI();
+  }
+});
+
+btnContinue.addEventListener('click', e => {
+  e.preventDefault();
+  const currentStepEl = wizardSteps[currentStep];
+  const isLastStep = currentStep === wizardSteps.length - 1;
+
+  if (isLastStep) {
+    const emailInput = currentStepEl.querySelector('input[name="email"]');
+    if (!emailInput.value || !emailInput.value.includes('@')) {
+      emailInput.classList.add('error');
+      return;
+    }
+    formData.email = emailInput.value;
+    formData.notes = currentStepEl.querySelector('textarea[name="notes"]').value || '';
+    submitForm();
+  } else {
+    const value = getStepValue();
+    if (!value) return;
+    currentStep++;
+    updateWizardUI();
+  }
+});
+
+async function submitForm() {
+  btnContinue.classList.add('loading');
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData),
+    });
+
+    if (!response.ok) throw new Error('Submission failed');
+    if (window.posthog) posthog.capture('audit_form_submitted', formData);
+    formView.style.display = 'none';
+    successView.style.display = 'block';
+    setTimeout(closeModal, 3000);
+  } catch (error) {
+    console.error('Error:', error);
+    alert('Something went wrong. Please try again or email hello@iurigenovesi.com directly.');
+  } finally {
+    btnContinue.classList.remove('loading');
+  }
+}
+
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal(); });
+
+[['nav-cta-btn','nav'],['hero-cta-btn','hero'],['cta-btn','footer_cta'],['pillar-cta-btn','carousel_cta']].forEach(([id, source]) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', e => { e.preventDefault(); openModal(source); });
+});
+
+// ───────── carousel dots ─────────
+const isMobileCarousel = () => window.matchMedia('(max-width: 750px)').matches;
+const initCarousels = () => {
+  if (!isMobileCarousel()) return;
+  initCarouselDots('#expertise .pillars-grid', '.pillar-card, .pillar-cta-slide', '.pillars-dots');
+};
+
+function initCarouselDots(containerSel, itemSel, dotsSel) {
+  const container = document.querySelector(containerSel);
+  const items = container.querySelectorAll(itemSel);
+  const dotsContainer = document.querySelector(dotsSel);
+
+  // Create dots
+  items.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Slide ${i + 1}`);
+    dot.addEventListener('click', () => {
+      items[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+    dotsContainer.appendChild(dot);
+  });
+
+  // Update active dot on scroll
+  container.addEventListener('scroll', () => {
+    const scrollLeft = container.scrollLeft;
+    const itemWidth = items[0].offsetWidth + 16;
+    const activeIndex = Math.round(scrollLeft / itemWidth);
+    document.querySelectorAll(dotsSel + ' .dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === activeIndex);
+    });
+  });
+}
+
+initCarousels();
+window.addEventListener('resize', initCarousels);
+</script>
+</body>
+</html>

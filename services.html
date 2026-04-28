@@ -178,7 +178,10 @@
   nav#navbar.scrolled { border-bottom-color: var(--line-soft); background: rgba(246,243,238,0.88); }
   .nav-inner {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 24px; padding: 18px 0;
+    gap: 24px;
+    padding-top: 18px; padding-bottom: 18px;
+    padding-left: max(32px, env(safe-area-inset-left));
+    padding-right: max(32px, env(safe-area-inset-right));
   }
   .brand {
     display: inline-flex; align-items: center; gap: 10px;
@@ -196,33 +199,84 @@
   }
   .nav-links a:hover { background: var(--line-soft); }
   .nav-actions { display: flex; align-items: center; gap: 12px; }
-  .nav-hamburger {
-    display: none; padding: 8px; border-radius: 10px;
-    color: var(--ink);
-    background: rgba(255,255,255,0.65);
-    border: 1px solid var(--line);
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .nav-hamburger:hover { background: var(--line-soft); border-color: var(--line); }
-  .nav-hamburger svg { width: 22px; height: 22px; stroke-width: 2.4; }
-  .nav-mobile {
-    display: none; flex-direction: column; gap: 6px;
-    padding: 12px 32px 24px; background: rgba(246,243,238,0.96);
-    border-top: 1px solid var(--line-soft);
-  }
-  .nav-mobile.open { display: flex; }
-  .nav-mobile a {
-    padding: 12px 14px; border-radius: 12px;
-    font-family: var(--font-display); font-weight: 500; font-size: 16px;
-    color: var(--ink-2);
-  }
-  .nav-mobile a:hover { background: var(--line-soft); }
-  .nav-mobile .pill { align-self: flex-start; margin-top: 6px; }
-
   @media (max-width: 750px) {
     .nav-links { display: none; }
-    .nav-hamburger { display: inline-flex; }
-    .nav-actions .pill { display: none; }
+    .nav-actions { display: none; }
+    .nav-inner {
+      padding-top: 10px; padding-bottom: 10px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+    .brand { font-size: 14px; gap: 8px; }
+  }
+
+  /* ───────── View Transitions ───────── */
+  @view-transition { navigation: auto; }
+  @keyframes vt-slide-out-left { to { transform: translateX(-24%); opacity: 0.4; } }
+  @keyframes vt-slide-in-right { from { transform: translateX(24%); opacity: 0; } }
+  @keyframes vt-slide-out-right { to { transform: translateX(24%); opacity: 0.4; } }
+  @keyframes vt-slide-in-left { from { transform: translateX(-24%); opacity: 0; } }
+  ::view-transition-old(root) { animation: vt-slide-out-left 280ms cubic-bezier(0.4,0,0.2,1) both; }
+  ::view-transition-new(root) { animation: vt-slide-in-right 280ms cubic-bezier(0.4,0,0.2,1) both; }
+  body[data-nav-direction="back"] ::view-transition-old(root) { animation-name: vt-slide-out-right; }
+  body[data-nav-direction="back"] ::view-transition-new(root) { animation-name: vt-slide-in-left; }
+
+  /* ───────── Liquid Glass dock (mobile) ───────── */
+  .dock {
+    display: none;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 200;
+    height: 64px;
+    padding: 0 8px;
+    border-radius: 28px;
+    background: rgba(255,253,248,0.62);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.7),
+      inset 0 -1px 0 rgba(30,25,15,0.04),
+      0 16px 40px -18px rgba(30,25,15,0.32);
+    justify-content: space-around;
+    align-items: center;
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.32s ease;
+  }
+  .dock--hidden {
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .dock-item {
+    display: inline-flex; flex-direction: column; align-items: center;
+    gap: 3px;
+    padding: 6px 10px;
+    flex: 1;
+    font-family: var(--font-display);
+    font-weight: 500; font-size: 11px; letter-spacing: -0.005em;
+    color: rgba(30,25,15,0.5);
+    transition: color 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .dock-item svg {
+    width: 24px; height: 24px;
+    stroke-width: 1.7;
+  }
+  .dock-item.active {
+    color: var(--accent);
+  }
+  .dock-item.active svg {
+    stroke-width: 2;
+  }
+  .dock-item:active { transform: scale(0.94); }
+
+  @media (max-width: 750px) {
+    .dock { display: flex; }
+    footer { padding-bottom: 110px !important; }
+    #cta { padding-bottom: 104px !important; }
   }
 
   /* ───────── pill buttons ───────── */
@@ -582,6 +636,12 @@
     transition: color 0.15s ease;
   }
   .contact-email:hover { color: var(--ink); }
+  .contact-row {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+    font-size: 16px; color: var(--ink-2);
+  }
+  .contact-row .contact-email { font-size: 16px; }
+  .contact-pre, .contact-or { color: var(--muted-2); }
 
   /* ───────── responsive ───────── */
   /* Desktop: hide mobile-only slides */
@@ -589,9 +649,21 @@
   .pillars-dots { display: none; }
 
   @media (max-width: 750px) {
-    #hero { padding: 64px 20px 80px; }
-    #expertise { padding: 64px 20px 80px; }
-    #cta { padding: 48px 20px; }
+    #hero { padding: 32px 20px 28px; }
+    #expertise { padding: 28px 20px 48px; }
+    #cta { padding: 44px 20px 56px; }
+
+    /* Density pass — fit each section to ~one iPhone-SE viewport */
+    #hero h1 { font-size: clamp(38px, 9.5vw, 52px); margin-bottom: 18px; }
+    .lede { font-size: 15px; margin-bottom: 24px; line-height: 1.5; }
+    .hero-eyebrow { margin-bottom: 22px; font-size: 14px; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(28px, 7vw, 38px); }
+
+    .pillar-card { padding: 22px 20px 0; }
+    .pillar-meta h3 { font-size: 22px; line-height: 1.18; }
+    .pillar-meta p { font-size: 14px; line-height: 1.5; margin-top: 8px; }
+    .mock { max-height: 50vh; overflow: hidden; }
 
     /* Expertise full-width stacked layout */
     .pillars-grid {
@@ -873,18 +945,7 @@
     </div>
     <div class="nav-actions">
       <a href="#" class="pill pill-primary pill-sm" id="nav-cta-btn">Book audit ↓</a>
-      <button class="nav-hamburger" id="hamburger-btn" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
-        </svg>
-      </button>
     </div>
-  </div>
-  <div class="nav-mobile" id="nav-mobile">
-    <a href="/services" class="nav-mobile-link">What I do</a>
-    <a href="/#about" class="nav-mobile-link">About</a>
-    <a href="#contact" class="nav-mobile-link">Contact</a>
-    <a href="#" class="pill pill-primary pill-sm nav-mobile-cta">Book audit ↓</a>
   </div>
 </nav>
 
@@ -904,7 +965,6 @@
         Book a free audit
         <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a href="https://substack.com/@iurigenovesi" target="_blank" rel="noopener noreferrer" class="pill pill-ghost">Read on Substack</a>
     </div>
     <p class="hero-note">5 minutes to fill out. Reply within 2 days.</p>
   </div>
@@ -1059,19 +1119,6 @@
         </div>
       </article>
 
-      <!-- Mobile-only CTA slide -->
-      <article class="pillar-cta-slide" aria-hidden="true">
-        <div class="pillar-cta-inner">
-          <div class="eyebrow accent">Ready?</div>
-          <h3>Get a free audit</h3>
-          <p>5 minutes to fill out. I reply within 2 days.</p>
-          <a href="#" class="pill pill-primary" id="pillar-cta-btn">
-            Book a free audit
-            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </article>
-
     </div>
     <div class="pillars-dots" aria-hidden="true"></div>
   </div>
@@ -1083,7 +1130,7 @@
     <div class="cta-inner">
       <div class="cta-text">
         <h2>Want me to take a look?</h2>
-        <p>Five quick questions about where you are and what's bugging you. I'll reply within a couple of days.</p>
+        <p>Tell me what's bugging you, I will reply in a couple of days.</p>
       </div>
       <a href="#" class="pill pill-lg" id="cta-btn">
         Get my free audit
@@ -1118,10 +1165,29 @@
   <div id="contact" class="footer-inner" style="margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 8px;">
     <div class="contact-section">
       <div class="contact-label">Get in touch</div>
-      <a href="mailto:hello@iurigenovesi.com" class="contact-email">hello@iurigenovesi.com</a>
+      <div class="contact-row">
+        <span class="contact-pre">Email me at </span>
+        <a href="mailto:hello@iurigenovesi.com" class="contact-email">hello@iurigenovesi.com</a>
+      </div>
     </div>
   </div>
 </footer>
+
+<!-- LIQUID GLASS DOCK (mobile) -->
+<nav class="dock" aria-label="Sections">
+  <a class="dock-item" href="/#about" data-tab="about">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7" stroke-linecap="round"/></svg>
+    <span>About</span>
+  </a>
+  <a class="dock-item" href="/services" data-tab="services">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg>
+    <span>Work</span>
+  </a>
+  <a class="dock-item" href="#" id="dock-contact-btn" data-tab="contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 6l9 7 9-7M3 6v12h18V6" stroke-linejoin="round"/></svg>
+    <span>Contact</span>
+  </a>
+</nav>
 
 <!-- CONTACT MODAL -->
 <div class="modal-overlay" id="modal-overlay">
@@ -1217,16 +1283,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // ───────── nav scroll behaviour ─────────
 const navbar = document.getElementById('navbar');
-const hamburgerBtn = document.getElementById('hamburger-btn');
-const navMobile = document.getElementById('nav-mobile');
-const navMobileLinks = navMobile.querySelectorAll('a');
 
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 0);
 });
-
-hamburgerBtn.addEventListener('click', () => navMobile.classList.toggle('open'));
-navMobileLinks.forEach(link => link.addEventListener('click', () => navMobile.classList.remove('open')));
 
 // ───────── modal logic ─────────
 const modalOverlay = document.getElementById('modal-overlay');
@@ -1352,6 +1412,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOverl
   if (el) el.addEventListener('click', e => { e.preventDefault(); openModal(source); });
 });
 
+const dockContactBtn = document.getElementById('dock-contact-btn');
+if (dockContactBtn) {
+  dockContactBtn.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.getElementById('contact');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
 // ───────── carousel dots ─────────
 const isMobileCarousel = () => window.matchMedia('(max-width: 750px)').matches;
 const initCarousels = () => {
@@ -1388,6 +1457,74 @@ function initCarouselDots(containerSel, itemSel, dotsSel) {
 
 initCarousels();
 window.addEventListener('resize', initCarousels);
+
+// ───────── dock active state ─────────
+(function initDock(){
+  function setActive(){
+    const path = window.location.pathname;
+    const hash = window.location.hash;
+    let activeTab = 'about';
+    if (/services/.test(path)) activeTab = 'services';
+    if (hash === '#contact') activeTab = 'contact';
+    document.querySelectorAll('.dock-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.tab === activeTab);
+    });
+  }
+  setActive();
+  window.addEventListener('hashchange', setActive);
+
+  const dockEl = document.querySelector('.dock');
+  let lastY = window.scrollY;
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (!dockEl) { ticking = false; return; }
+      if (y > lastY + 6 && y > 200) dockEl.classList.add('dock--hidden');
+      else if (y < lastY - 6 || y < 100) dockEl.classList.remove('dock--hidden');
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+
+  const tabOrder = { about: 0, services: 1, contact: 2 };
+  function currentTab() {
+    if (/services/.test(location.pathname)) return 'services';
+    if (location.hash === '#contact') return 'contact';
+    return 'about';
+  }
+  document.querySelectorAll('a[data-tab]').forEach(a => {
+    a.addEventListener('click', () => {
+      const target = a.dataset.tab;
+      const dir = tabOrder[target] < tabOrder[currentTab()] ? 'back' : 'forward';
+      document.body.dataset.navDirection = dir;
+    });
+  });
+
+  let sx = 0, sy = 0, st = 0, ignore = false;
+  window.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') { ignore = true; return; }
+    ignore = !!e.target.closest('.pillars-grid, .options-row, .modal, input, textarea, button, a, .pillar-card');
+    sx = e.clientX; sy = e.clientY; st = Date.now();
+  }, { passive: true });
+  window.addEventListener('pointerup', (e) => {
+    if (ignore) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Date.now() - st > 600) return;
+    if (Math.abs(dx) < 60) return;
+    if (Math.abs(dy) > Math.abs(dx) * 0.58) return;
+    const tab = currentTab();
+    if (dx < 0 && tab === 'about') {
+      document.body.dataset.navDirection = 'forward';
+      location.href = '/services';
+    } else if (dx > 0 && tab === 'services') {
+      document.body.dataset.navDirection = 'back';
+      location.href = '/';
+    }
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>

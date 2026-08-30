@@ -1,4 +1,14 @@
 import { Resend } from 'resend';
+import { PostHog } from 'posthog-node';
+
+function createPostHogClient() {
+  return new PostHog(process.env.POSTHOG_API_KEY, {
+    host: process.env.POSTHOG_HOST,
+    flushAt: 1,
+    flushInterval: 0,
+    enableExceptionAutocapture: true,
+  });
+}
 
 const STAGE_LABELS = {
   prelaunch: 'Pre-launch / building',
@@ -83,6 +93,15 @@ export default async function handler(req, res) {
   if (!Object.prototype.hasOwnProperty.call(BOTTLENECK_LABELS, bottleneck)) errors.bottleneck = 'Invalid bottleneck';
 
   if (Object.keys(errors).length > 0) {
+    const posthog = createPostHogClient();
+    posthog.capture({
+      distinctId: email || 'anonymous',
+      event: 'contact_form_validation_failed',
+      properties: {
+        error_fields: Object.keys(errors),
+      },
+    });
+    await posthog.shutdown();
     return res.status(400).json({ error: 'Validation failed', fields: errors });
   }
 
@@ -136,6 +155,8 @@ export default async function handler(req, res) {
     </div>
   `;
 
+  const posthog = createPostHogClient();
+
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
@@ -148,11 +169,39 @@ export default async function handler(req, res) {
     });
     if (error) {
       console.error('Resend error:', error);
+      posthog.capture({
+        distinctId: email,
+        event: 'contact_form_send_failed',
+        properties: { error_message: error.message || String(error) },
+      });
+      await posthog.shutdown();
       return res.status(502).json({ error: 'Failed to send' });
     }
+    posthog.identify({
+      distinctId: email,
+      properties: {
+        $set: { name, email, company },
+      },
+    });
+    posthog.capture({
+      distinctId: email,
+      event: 'contact_form_submitted',
+      properties: {
+        name,
+        company,
+        stage,
+        bottleneck,
+        focus_areas: focusAreas,
+        has_outcome: Boolean(outcome),
+        has_message: Boolean(message),
+      },
+    });
+    await posthog.shutdown();
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Unexpected send error:', err);
+    posthog.captureException(err, email);
+    await posthog.shutdown();
     return res.status(500).json({ error: 'Failed to send' });
   }
 }
